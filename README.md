@@ -54,16 +54,16 @@ The process kill and the recovery are real. The workload is synthetic, and Tirio
 | **Alert** | Decides whether the slowdown is bigger than the noise | [stats.ts](src/stats.ts) |
 | **Fix** | Gives the first confirmed case to a headless Tirion session | [repair.ts](src/repair.ts) |
 | **Prover** | Rebuilds, runs the integration tests, then times the patch | [prover.ts](src/prover.ts) |
-| **Gatekeeper** | Reads the SonarQube Cloud gate for the exact commit | [sonar.ts](src/sonar.ts) |
+| **Gatekeeper** | Reads the SonarQube Cloud gate for the exact commit, and lets Fix call Tirion only if it passed | [sonar.ts](src/sonar.ts) |
 | **Reporter** | Writes the morning report, failures included | [report.ts](src/report.ts) |
 
 ```text
 Keeper  starts the worker, and restarts it after a crash
   |
   v
-Bench -> Alert -> Fix (Tirion) -> Prover -> Gatekeeper (SonarQube) -> Reporter
-  |        |          |             |              |
-  +--------+----------+-------------+--------------+
+Bench -> Alert -> Gatekeeper (SonarQube) -> Fix (Tirion) -> Prover -> Reporter
+  |        |          |                         |             |
+  +--------+----------+-------------------------+-------------+
                                     |
                                     v
                      Omega journal: saved, reusable results
@@ -72,6 +72,7 @@ Bench -> Alert -> Fix (Tirion) -> Prover -> Gatekeeper (SonarQube) -> Reporter
 - **Tirion** helped build Catchpole and is part of it. Fix runs it headlessly in a detached worktree, saves the session ID and limits retries. If the quota runs out, the case is parked.
 - **Omega** saves each of these steps, except the report itself, as a durable activity. After a crash, the [keeper](src/keeper.ts) starts a new worker with the same run ID. Finished steps are replayed from the [journal](src/workflow.ts), and only interrupted ones restart.
 - **SonarQube Cloud** checks every push, and CI waits for its gate. Among other issues, it flagged [unsafe file path access](https://github.com/TheWeirdDee/catchpole/commit/69f1202), which was then fixed.
+- **Gatekeeper acts on that result.** If the gate passed for the exact commit that is running, Fix may call Tirion. If it failed, or SonarQube still has no answer after repeated checks, the repair is parked and the report says why. This was added after the published run started, so that run does not show it: its Gatekeeper asked once, found no analysis yet and only recorded that.
 
 Catchpole never merges a patch or opens a pull request on its own.
 

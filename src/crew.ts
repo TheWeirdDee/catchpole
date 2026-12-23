@@ -44,6 +44,28 @@ function fixture(index:number,key:string):Reading {
   return {file:`fixture-${index}`,aa,ab,durationMs:Date.now()-start};
 }
 
+// Reuse a final verdict; ask again while SonarQube has no answer for this revision.
+async function readGate() {
+  const checks=events.filter(e=>e.role==='Gatekeeper'&&e.stepKey==='catchpole');
+  const previous=checks.at(-1)?.message;
+  const verdict=previous?.startsWith('OK for ')||previous?.startsWith('ERROR for ')
+    ? previous : await step('Gatekeeper',`gate:main:${revision}:${checks.length}`,()=>gate(revision,
+      observation=>log('Gatekeeper','observation','info',JSON.stringify(observation)),live?8:1));
+  info['Catchpole gate']=verdict;
+  log('Gatekeeper','catchpole','info',verdict);
+  return verdict;
+}
+
+// Fix may call Tirion only when SonarQube has passed the exact Catchpole revision that is running.
+async function repairAllowed() {
+  const known=info['Catchpole gate'];
+  const verdict=known.startsWith('OK for ')||known.startsWith('ERROR for ') ? known : await readGate();
+  const allowed=verdict===`OK for ${revision}`;
+  log('Gatekeeper','repair-permission','info',`${allowed?'allowed':'parked'}: ${verdict}`);
+  if(!allowed) info.Repair=`Parked by Gatekeeper before calling Tirion. SonarQube: ${verdict}`;
+  return allowed;
+}
+
 async function propose(row:Row) {
   const runDir=join(dir,'private');
   const key=`${fingerprint}:${culprit}:${row.file}`;
@@ -91,14 +113,7 @@ async function run() {
   if(!original) log('Discovery',identity,'info',`${files.length} inputs, PID ${process.pid}`);
   log('Keeper','worker','info',`worker PID ${process.pid}, parent ${process.ppid}`);
   if (drill) console.log(info.Target);
-  if (!drill) {
-    const checks=events.filter(e=>e.role==='Gatekeeper'&&e.stepKey==='catchpole');
-    const previous=checks.at(-1)?.message;
-    info['Catchpole gate']=previous?.startsWith('OK for ')||previous?.startsWith('ERROR for ')
-      ? previous : await step('Gatekeeper',`gate:main:${revision}:${checks.length}`,()=>gate(revision,
-        observation=>log('Gatekeeper','observation','info',JSON.stringify(observation)),live?8:1));
-    log('Gatekeeper','catchpole','info',info['Catchpole gate']);
-  }
+  if (!drill) await readGate();
   let elapsed=0;
   let proposed=false;
   for (const [i,file] of files.entries()) {
@@ -113,7 +128,7 @@ async function run() {
     }
     if (live && row.verdict==='regression' && !proposed) {
       proposed=true;
-      await propose(row);
+      if (await repairAllowed()) await propose(row);
     }
     if (i===0 || rows.length%10===0 || proposed && rows.length<10) report(dir,events,rows,info);
     if (live && elapsed>=6*3600000) break;
