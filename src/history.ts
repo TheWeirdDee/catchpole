@@ -46,7 +46,7 @@ export function releases(repo:string, candidates:readonly string[]) {
     return {commit,tags,branches};
   });
   function combine(key:'tags'|'branches') {
-    const possible=[...new Set(evidence.flatMap(row=>row[key]))].sort();
+    const possible=[...new Set(evidence.flatMap(row=>row[key]))].sort((a,b)=>a<b?-1:1);
     return {possible,definite:possible.filter(ref=>evidence.every(row=>row[key].includes(ref)))};
   }
   return {tags:combine('tags'),branches:combine('branches'),evidence};
