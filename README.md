@@ -1,42 +1,97 @@
 # Catchpole
 
-Catchpole compares a formatter with its parent revision, records the evidence behind each slowdown and asks Tirion for a local repair when a regression clears the noise threshold.
+**A night crew of agents that catches performance regressions, proves they are real and asks Tirion for a fix.**
 
-[SonarQube Cloud](https://sonarcloud.io/dashboard?id=TheWeirdDee_catchpole&branch=main) · [Night report](runs/prettier-20261223/report.md) · [Run log](runs/prettier-20261223/run.log.jsonl)
+A code formatter can still give the right output while taking more than twice as long. Normal tests don't notice. Catchpole does: it times two builds, rules out the machine's own noise, gets a patch, tests it, and leaves a report for the morning. If its worker is killed halfway, it carries on without repeating finished work.
+
+[![Watch the demo: measured slowdown on a real Prettier regression](docs/demo.jpg)](https://www.youtube.com/watch?v=9S8nOFstDQs)
+
+**[Watch the demo (2:23)](https://www.youtube.com/watch?v=9S8nOFstDQs)** · [Morning report](runs/prettier-20261223/report.md) · [Run log](runs/prettier-20261223/run.log.jsonl) · [SonarQube Cloud](https://sonarcloud.io/dashboard?id=TheWeirdDee_catchpole&branch=main) · [CI](https://github.com/TheWeirdDee/catchpole/actions/workflows/gate-zero.yml)
 
 > **Limitation: the run does not show six hours before the deadline.** The unattended run started at 14:10:09 UTC on 23 December 2026 and submissions closed at 18:29 UTC, so at most 4 h 19 min could fall inside the event. The timestamps are real and nothing was backdated, padded or combined from other runs.
 
-The published run files are a snapshot. Local paths are redacted and the hash chain is recomputed over the redacted lines; `night.json` records the original tail hash and every redacted line number. No film is attached yet.
+## Results
 
-## Pull the plug
+From the published snapshot of a live run against a real regression, [Prettier #12261](https://github.com/prettier/prettier/issues/12261):
 
-Use Node 24.13.1 (minimum Node 22.18) and npm. In a new checkout:
+| | |
+| --- | --- |
+| Inputs checked | 148 |
+| Confirmed slower | 99, with a median slowdown of 167.5% |
+| Too noisy to judge | 48 |
+| Refused | 1 |
+| Planned worker kills | 3 |
+| Unplanned crashes survived | 2 |
+| Finished measurements repeated | **0** |
+| Tirion's patch | Parked overnight. A later manual check found it [back to baseline speed on the one input timed](#what-went-wrong-with-the-first-repair) |
+
+These are 148 inputs to one known regression, not 148 separate bugs.
+
+## Try it: pull the plug
+
+You need Node 24.13.1 (22.18 at minimum) and npm. The drill needs no keys.
 
 ```sh
-npm ci && npm run plug
+git clone https://github.com/TheWeirdDee/catchpole.git
+cd catchpole
+npm ci
+npm run plug
 ```
 
-Installation needs registry access or a populated npm cache. The drill itself needs no keys or network. It times a CPU fixture with planted extra sorting, kills the worker during the fifth activity and starts a new process. The keeper checks the actual execution counts. The first local drill recorded 23.1 seconds from the first event to the last, excluding initial startup. Four completed measurements were reused, one interrupted measurement restarted and no completed measurement repeated. Tirion and SonarQube are stand-ins **only in the drill**. This is not evidence of a real Prettier regression.
+It takes about half a minute after installing. The drill times a small CPU workload, kills the worker during the fifth measurement and starts a new one. It should end with:
 
-## Evidence map
+```text
+4 measurements reused, 1 rerun in flight, 0 finished measurements repeated. PASS
+```
 
-| Question | Evidence |
-| --- | --- |
-| Did Tirion and SonarQube check the work? | [Repair adapter](src/repair.ts), [revision-bound gate lookup](src/sonar.ts), [CI](.github/workflows/gate-zero.yml) |
-| Does Omega recover without repeating finished work? | [Activity journals](src/workflow.ts), [keeper](src/keeper.ts), `npm run plug` |
-| How is a fix checked? | [Local proof](src/prover.ts); no automatic publication or merge |
-| What was measured? | [Historical issue](https://github.com/prettier/prettier/issues/12261), [benchmarks](src/bench.ts), [verdicts](src/stats.ts) |
-| Can I watch a demo? | No video published yet. |
+The process kill and the recovery are real. The workload is synthetic, and Tirion and SonarQube are stand-ins **only in this drill**. CI runs it on every push.
 
-## How it works
+## The crew
 
-Bench measures the same tracked input in fresh CLI processes. Alert consumes the saved samples and decides whether the result clears the threshold. Both run as code-only Omega activities. On the first regression, Fix asks Tirion for a source patch in a detached worktree. Prover rebuilds the parent, the regressed revision and the patch, runs the same integration tests on all three, and remeasures the triggering case only if they pass. Gatekeeper reads the **Catchpole** quality gate for the exact Git revision. Reporter writes progress and a final Markdown report.
+| Agent | Job | Code |
+| --- | --- | --- |
+| **Bench** | Times the same input on both builds, in fresh processes | [bench.ts](src/bench.ts) |
+| **Alert** | Decides whether the slowdown is bigger than the noise | [stats.ts](src/stats.ts) |
+| **Fix** | Gives the first confirmed case to a headless Tirion session | [repair.ts](src/repair.ts) |
+| **Prover** | Rebuilds, runs the integration tests, then times the patch | [prover.ts](src/prover.ts) |
+| **Gatekeeper** | Reads the SonarQube Cloud gate for the exact commit | [sonar.ts](src/sonar.ts) |
+| **Reporter** | Writes the morning report, failures included | [report.ts](src/report.ts) |
 
-The target is a replay of [Prettier #12261](https://github.com/prettier/prettier/issues/12261). The reporter identified `14a952aafbe26c43d0d3855f492debf99c1abe20` by bisection. Catchpole compares that built CLI against `c2599d47145f7b4bd310f66edd69d9ca14b2c60d`. It measures cold formatting time including startup, not just parser throughput. It does not independently discover the culprit.
+```mermaid
+flowchart LR
+  K[Keeper] -- starts and restarts --> W
+  subgraph W[Worker]
+    B[Bench] --> A[Alert]
+    A -- first confirmed slowdown --> F[Fix: Tirion]
+    F -- patch --> P[Prover]
+    P --> G[Gatekeeper: SonarQube]
+    G --> R[Reporter]
+    A -- every verdict --> R
+  end
+  W <-- saved results --> O[(Omega journal)]
+```
 
-Each unique source or test input gets ten alternating A/A pairs and ten alternating A/B pairs. Different output or CLI failures skip that input. The median absolute A/A log ratio establishes a noise floor. Above 10% noise the input is not judged. A regression requires the entire seeded 10,000-resample interval to exceed the larger of 3% and twice the noise. The interval uses a corpus-size correction; for a large corpus the available bootstrap resolution limits it to the observed resample extremes. Individual files are not independent historical regressions.
+- **Tirion** helped build Catchpole and is part of it. Fix runs it headlessly in a detached worktree, saves the session ID and limits retries. If the quota runs out, the case is parked.
+- **Omega** saves each step as a durable activity. After a crash, the [keeper](src/keeper.ts) starts a new worker with the same run ID. Finished steps are replayed from the [journal](src/workflow.ts), and only interrupted ones restart.
+- **SonarQube Cloud** checks every push, and CI waits for its gate. Among other issues, it flagged [unsafe file path access](https://github.com/TheWeirdDee/catchpole/commit/69f1202), which was then fixed.
 
-## Run and verify
+Catchpole never merges a patch or opens a pull request on its own.
+
+## How a slowdown is judged
+
+1. Each input is timed in ten pairs of the original build against itself. This measures the machine's noise.
+2. It is then timed in ten pairs of the original against the changed build, alternating the order.
+3. If the outputs differ or the CLI fails, the input is skipped.
+4. If noise is above 10%, the input is not judged.
+5. It counts as a regression only if the whole confidence interval is above 3% and above twice the noise.
+
+The noise level is the median absolute log ratio of the first set of pairs. The interval comes from 10,000 seeded bootstrap resamples, corrected for the number of inputs. With many inputs, that correction limits it to the most extreme resamples seen. Timings cover a cold start of the whole CLI, not only parsing.
+
+The original reporter had already identified the culprit commit, `14a952a`. Catchpole compares it with its parent, `c2599d4`, and does not claim to have discovered it.
+
+## Run it for real
+
+[Prepare the target](#prepare-the-target-on-windows) first. Copy `.env.example` to `.env` and set `SONAR_TOKEN` (the other values are optional). Then:
 
 ```sh
 npm run smoke -- smoke-local
@@ -44,9 +99,31 @@ npm run night -- my-night
 npm run verify-log -- runs/my-night
 ```
 
-Use a new ID for a new run. After an interruption, use the **same ID, Node version, checkout and built worktrees**. Do not switch commits or delete `runs/<id>/private/` while the run is active. Keep the machine plugged in and awake. Do not run other benchmarks or model work concurrently. The keeper arms three actual kills at randomly chosen input boundaries during A/A sampling. It waits for the worker to exit before restarting it. Omega replays completed activities and reclaims interrupted ones. An interrupted sample is discarded.
+- Use a new ID for each new run. To resume one, keep the same ID, Node version, checkout and builds.
+- Keep the machine plugged in and awake, and avoid other heavy work.
+- Don't switch commits or delete `runs/<id>/private/` during a run.
+- The keeper makes three real kills at random points, to test recovery.
+- A run aims for six hours of successful measurement, but can end sooner if it runs out of inputs.
 
-`runs/<id>/` contains `manifest.json`, `samples-*.json`, `run.log.jsonl`, `night.json` and `report.md`. Private journals and proposed patches are not checked in. The verifier checks the chain, tail, count and whether any finished measurement restarted. Verify after completion; the progress snapshot can lag the live log. Hashes detect changes relative to the saved report, not independently trusted timestamps. The time target is six hours of successful measurement, without padding. Exhausting the corpus can end a run early. Check the actual start, finish and interruptions before claiming six hours.
+Results go to `runs/<id>/`: `report.md`, `night.json`, `run.log.jsonl`, `manifest.json` and the raw timings in `samples-*.json`. `verify-log` checks the log's hash chain and entry count, and that no finished measurement ran twice. Run it after the run ends.
+
+The published files are a snapshot. Local paths are redacted, and the hash chain is recomputed over the redacted lines. `night.json` keeps the original final hash and lists every redacted line. The hashes show whether a log was changed later, but they can't independently prove the time.
+
+## What went wrong with the first repair
+
+The unattended run parked Tirion's patch because the integration step exited 1. A manual follow-up, outside that run, showed the fault was in Catchpole's proof setup:
+
+- Prettier's production tests call `yarn`, which was not on PATH. Jest stopped before running a test.
+- The proof linked `node_modules` with a junction. Rollup then emitted different parser bundles, even from unpatched source, and TypeScript parsing broke.
+
+| Build | Integration tests passed | Cold CLI time against parent |
+| --- | ---: | --- |
+| Parent | 1,333 of 1,334 | baseline |
+| Regressed | 1,333 of 1,334 | +166.7% [+101.2%, +236.4%], 10 pairs, from the run |
+| Patched, copied dependencies | 1,333 of 1,334 | +3.9% [-0.3%, +11.5%], 10 pairs: not proven, threshold 10.1% |
+| Patched, second sample | same build | -1.4% [-4.2%, +1.9%], 40 pairs: recovered, threshold 8.0% |
+
+All three builds fail the same test, which expects an older Node JSON error message. Timings cover one input, `tests/format/flow-repo/new_spread/type_optional.js`. Both samples are in [follow-up.json](runs/prettier-20261223/follow-up.json) and the change is in [repair.patch](runs/prettier-20261223/repair.patch). The prover now copies dependencies and installs with npm. It still parks any failure, including this shared one, so an automatic run would not accept the patch on Node 24. Nothing was merged or sent upstream.
 
 ## Prepare the target on Windows
 
@@ -73,36 +150,38 @@ foreach ($dir in $parent,$bad) {
 
 The compatibility switch is for the historical webpack build only. Both builds report `2.4.0-dev`; check Git SHAs, not version strings. The adapter assumes Git for Windows in Program Files and Tirion installed under the current user's Local AppData. Use Tirion 0.6.0 or later with the `chatgpt` profile configured for Codex subscription authentication. No model API key is needed. Copy `.env.example` to `.env` locally and set `SONAR_TOKEN` for the configured project. The other names are reserved for integrations; the current workflow does not use a GitHub token for writes. Never commit credentials. CI needs a `SONAR_TOKEN` repository secret.
 
-## Development
-
-Run `npm run typecheck` and `npm test`. The root workflow checks the core and the original prerequisite checks, runs the keyless drill and waits for the unchanged SonarQube Cloud gate. Versions: Omega 1.9.0, TypeScript 7.1.2, Vitest and V8 coverage 5.1.2, checkout 7.0.1, setup-node 7.2.0 and SonarQube Scan Action 9.0.0.
-
-Built with Tirion. The local repair state records the assigned session ID and attempt count. Fix allows a bounded number of sessions per case and parks when the subscription quota runs out. Other tools used: Git, GitHub CLI and Actions, Node, npm, Corepack, Yarn Classic, Vitest, SonarQube Cloud and Vercel CLI for an isolated connectivity probe. Omega references: [crash-safe workflow](https://github.com/future-agi/omega/blob/v1.0.1/examples/cookbook/39-crash-safe-workflow/index.mjs) and [nightly scheduled agent](https://github.com/future-agi/omega/blob/v1.0.1/examples/cookbook/41-nightly-scheduled-agent/index.mjs).
-
-## What went wrong with the first repair
-
-The unattended run parked Tirion's patch because the integration step exited 1. A manual follow-up, outside that run, showed the fault was in Catchpole's proof setup:
-
-- Prettier's production tests call `yarn`, which was not on PATH. Jest stopped before running a test.
-- The proof linked `node_modules` with a junction. Rollup then emitted different parser bundles, even from unpatched source, and TypeScript parsing broke.
-
-| Build | Integration tests passed | Cold CLI time against parent |
-| --- | ---: | --- |
-| Parent | 1,333 of 1,334 | baseline |
-| Regressed | 1,333 of 1,334 | +166.7% [+101.2%, +236.4%], 10 pairs, from the run |
-| Patched, copied dependencies | 1,333 of 1,334 | +3.9% [-0.3%, +11.5%], 10 pairs: not proven, threshold 10.1% |
-| Patched, second sample | same build | -1.4% [-4.2%, +1.9%], 40 pairs: recovered, threshold 8.0% |
-
-All three builds fail the same test, which expects an older Node JSON error message. Timings cover one input, `tests/format/flow-repo/new_spread/type_optional.js`. Both samples are in [follow-up.json](runs/prettier-20261223/follow-up.json) and the change is in [repair.patch](runs/prettier-20261223/repair.patch). The prover now copies dependencies and installs with npm. It still parks any failure, including this shared one, so an automatic run would not accept the patch on Node 24. Nothing was merged or sent upstream.
-
-## Evidence site
-
-`node web/build.ts` writes a static site to `web/out` from the published files under `runs/`. It makes no network requests while building.
-
 ## Honest limits
 
-This is a one-machine historical replay, not a watch of current Prettier main. It does not establish production impact. Failed or noisy measurements are not proof of a regression. The target has no separate verified SonarQube project here; a passing Catchpole gate does **not** certify a proposed Prettier patch. The history search, release lookup, issue attribution and GitHub publishing modules have unit tests but were not used in the published run. No target PR, upstream action, automatic merge, release backport, broad replay score or scheduled service was produced. The live run started too late to demonstrate six hours before the event deadline. It ran partly on battery, and builds and tests ran at idle priority on the same machine from about 15:10 UTC; the A/A control absorbs some of that noise, not all of it. The original Gate Zero benchmark qualification was shortened by the owner.
+- This is a replay of one historical regression on one machine. It does not watch the current Prettier code or measure impact on users.
+- The passing SonarQube gate covers Catchpole, **not** Tirion's Prettier patch.
+- The history search, release lookup, issue attribution and GitHub publishing modules have unit tests, but the published run did not use them.
+- The run was partly on battery. From about 15:10 UTC, other builds and tests ran on the same machine at idle priority. The noise check absorbs some of that, not all.
+- The original benchmark qualification step was shortened by the owner.
+
+## Development
+
+```sh
+npm run typecheck
+npm test
+node web/build.ts
+```
+
+The last command builds the evidence website into `web/out` from the published files in `runs/`, without network requests.
+
+Main versions: Omega 1.9.0, TypeScript 7.1.2 and Vitest 5.1.2.
+
+## Tools used
+
+**AI tools**
+
+- **Tirion**: built the core crew and writes the repair patches.
+- **Claude Code**: helped with late fixes, the manual repair check, documentation and the demo video.
+- **Cartesia**: the voice in the demo video.
+
+**Other tools:** Omega, SonarQube Cloud, Git, GitHub CLI and Actions, Node, npm, Corepack, Yarn Classic, Vitest, and Vercel CLI for a separate connectivity test.
+
+Omega examples used as references: [crash-safe workflow](https://github.com/future-agi/omega/blob/v1.0.1/examples/cookbook/39-crash-safe-workflow/index.mjs) and [nightly scheduled agent](https://github.com/future-agi/omega/blob/v1.0.1/examples/cookbook/41-nightly-scheduled-agent/index.mjs).
 
 ## Licence
 
-MIT. Prettier remains under its own licence; its source is obtained separately.
+[MIT](LICENSE). Prettier keeps its own licence, and its source is downloaded separately.
