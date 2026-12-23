@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+const gitOutput=vi.hoisted(()=>vi.fn());
+vi.mock('node:child_process',async original=>({...await original<typeof import('node:child_process')>(),execFileSync:gitOutput}));
 const temp=vi.hoisted(()=>({home:''}));
 vi.mock('node:os',async importOriginal=>({...await importOriginal<typeof import('node:os')>(),homedir:()=>temp.home}));
 let bench:typeof import('../src/bench.ts');
@@ -20,6 +22,19 @@ afterEach(()=>{
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   rmSync(temp.home,{recursive:true,force:true});
+});
+test('corpus rejects wrong revisions and deduplicates compatible source inputs',()=>{
+  gitOutput.mockReturnValueOnce('wrong');
+  expect(()=>bench.workload()).toThrow('Wrong revision');
+  gitOutput.mockReturnValueOnce(bench.parent).mockReturnValueOnce(bench.culprit)
+    .mockReturnValueOnce('sample.js\0copy.js\0second.ts\0invalid.js\0empty.js\0file.exe\0');
+  writeFileSync(join(bench.base,'copy.js'),'let x = 1;');
+  writeFileSync(join(bench.base,'second.ts'),'const n:number=2;');
+  writeFileSync(join(bench.base,'empty.js'),'');
+  expect(bench.workload().sort()).toEqual(['sample.js','second.ts']);
+  gitOutput.mockReturnValueOnce(bench.parent).mockReturnValueOnce(bench.culprit);
+  rmSync(bench.cli(bench.head));
+  expect(()=>bench.workload()).toThrow('Build both');
 });
 test('times fresh processes and alternates identical inputs',()=>{
   const log=vi.fn();

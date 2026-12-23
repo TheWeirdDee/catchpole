@@ -1,0 +1,84 @@
+import { EventEmitter } from 'node:events';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { logger } from '../src/ledger.ts';
+import { report } from '../src/report.ts';
+import type { Event } from '../src/ledger.ts';
+
+const mocks=vi.hoisted(()=>({fork:vi.fn(),spawnSync:vi.fn(),temp:''}));
+vi.mock('node:child_process',()=>({fork:mocks.fork,spawnSync:mocks.spawnSync,execFileSync:vi.fn()}));
+vi.mock('node:os',async original=>{
+  const os=await original<typeof import('node:os')>();
+  return {...os,tmpdir:()=>mocks.temp||os.tmpdir()};
+});
+const originalArgs=process.argv;
+const originalCwd=process.cwd();
+beforeEach(()=>{
+  vi.resetModules();
+  mocks.temp=mkdtempSync(join(tmpdir(),'supervise-'));
+  vi.spyOn(process,'cwd').mockReturnValue(mocks.temp);
+});
+afterEach(()=>{
+  process.argv=originalArgs;
+  vi.restoreAllMocks();
+  vi.resetAllMocks();
+  rmSync(mocks.temp,{recursive:true,force:true});
+  mocks.temp='';
+  expect(process.cwd()).toBe(originalCwd);
+});
+test('keeper records an armed kill before starting a replacement',async()=>{
+  process.argv=['node','keeper','smoke','test-run'];
+  const kill=vi.fn(()=>true);
+  let attempt=0;
+  mocks.fork.mockImplementation(()=>{
+    const child=Object.assign(new EventEmitter(),{pid:process.pid,kill});
+    queueMicrotask(()=>{
+      if (++attempt===1) {
+        child.emit('message',{checkpoint:'first'});
+        child.emit('message',{checkpoint:'second'});
+        child.emit('close',null);
+      } else child.emit('close',0);
+    });
+    return child;
+  });
+  await import('../src/keeper.ts');
+  expect(kill).toHaveBeenCalledWith('SIGKILL');
+  expect(attempt).toBe(2);
+});
+test('a live lock blocks concurrent keepers',async()=>{
+  process.argv=['node','keeper','night','locked'];
+  writeFileSync(join(mocks.temp,'.catchpole-measure.lock'),String(process.pid));
+  await expect(import('../src/keeper.ts')).rejects.toThrow('Another keeper');
+});
+test('drill rejects a worker that exits without any recovery evidence',async()=>{
+  process.argv=['node','keeper','plug','empty'];
+  mocks.fork.mockImplementation(()=>{
+    const child=Object.assign(new EventEmitter(),{pid:process.pid});
+    queueMicrotask(()=>child.emit('close',0));
+    return child;
+  });
+  await expect(import('../src/keeper.ts')).rejects.toThrow('Recovery counts failed');
+});
+test('invalid IDs cannot escape the evidence directory',async()=>{
+  process.argv=['node','keeper','night','../private'];
+  await expect(import('../src/keeper.ts')).rejects.toThrow('safe run ID');
+});
+test('verifier checks the final line against the report',async()=>{
+  const events:Event[]=[];
+  logger(mocks.temp,events)('Bench','sample','ran');
+  report(mocks.temp,events,[{file:'x',verdict:'skipped',reason:'test'}],{},true);
+  process.argv=['node','verify',mocks.temp];
+  await import('../src/verify.ts');
+  vi.resetModules();
+  writeFileSync(join(mocks.temp,'run.log.jsonl'),'');
+  await expect(import('../src/verify.ts')).rejects.toThrow('tail');
+});
+test('proof refuses failed rebuilds or integration failures',async()=>{
+  const {prove}=await import('../src/prover.ts');
+  mkdirSync(join(mocks.temp,'node_modules'));
+  mocks.spawnSync.mockReturnValueOnce({status:1}).mockReturnValueOnce({status:0}).mockReturnValueOnce({status:1});
+  expect(prove(mocks.temp,'test.js',vi.fn())).toContain('rebuild failed');
+  expect(prove(mocks.temp,'test.js',vi.fn())).toContain('integration tests failed');
+});
