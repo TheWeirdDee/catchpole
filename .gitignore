@@ -5,3 +5,7 @@
 !.env.example
 node_modules/
 .vercel/
+coverage/
+.catchpole/
+runs/*/private/
+*.tmp
