@@ -54,7 +54,7 @@ export function measure(file:string, rounds:number, log:Log, key:string, candida
     const pair = {left:reverse?second.ms:first.ms,right:reverse?first.ms:second.ms,order:reverse?'BA':'AB'};
     (control?aa:ab).push(pair);
     log('Bench',key,'round',JSON.stringify({control,round,...pair}));
-    if (round===0 && control) process.send?.({checkpoint:key});
+    if (round===0 && control && key!=='after-fix') process.send?.({checkpoint:key});
   }
   try {
     for (let i=0;i<rounds;i++) sample(true,i);
