@@ -1,7 +1,8 @@
 import { EventEmitter } from 'node:events';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, isAbsolute } from 'node:path';
+import { gitBinary } from '../src/bench.ts';
 import { PassThrough } from 'node:stream';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { repair } from '../src/repair.ts';
@@ -46,12 +47,13 @@ it('isolates the subscription session, retries transport loss and reuses the sav
   expect(await readFile(result.patch!, 'utf8')).toBe(diff);
   const { session, attempts } = JSON.parse(await readFile(join(input.runDir, 'repair.json'), 'utf8'));
   expect(attempts).toBe(2);
-  expect(git).toHaveBeenCalledWith('git', ['worktree', 'add', '--detach', input.work, 'def'],
+  expect(git).toHaveBeenCalledWith(gitBinary, ['worktree', 'add', '--detach', input.work, 'def'],
     expect.objectContaining({ cwd: input.head }), expect.any(Function));
   expect(await repair(input)).toEqual(result);
   expect(launch).toHaveBeenCalledTimes(2);
   for (const [command, args, options] of launch.mock.calls) {
-    expect(command).toBe('tirion');
+    expect(isAbsolute(command)).toBe(true);
+    expect(command).toMatch(/tirion(?:\.exe)?$/);
     expect(options.cwd).toBe(input.work);
     expect(options.timeout).toBeGreaterThan(0);
     expect(options.env.OPENAI_API_KEY).toBeUndefined();

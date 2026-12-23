@@ -8,7 +8,8 @@ export const pool = join(homedir(),'catchpole-work');
 export const base = join(pool,'prettier-parent');
 export const head = join(pool,'prettier-bad');
 export const cli = (dir:string) => join(dir,'dist','bin-prettier.js');
-export const git = (cwd:string,...args:string[]) => execFileSync('git',args,{cwd,encoding:'utf8',maxBuffer:8_000_000}).trim();
+export const gitBinary = process.platform==='win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
+export const git = (cwd:string,...args:string[]) => execFileSync(gitBinary,args,{cwd,encoding:'utf8',maxBuffer:8_000_000}).trim();
 export const parent = 'c2599d47145f7b4bd310f66edd69d9ca14b2c60d';
 export const culprit = '14a952aafbe26c43d0d3855f492debf99c1abe20';
 export function workload() {

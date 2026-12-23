@@ -4,6 +4,12 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { homedir } from 'node:os';
+import { gitBinary } from './bench.ts';
+
+const tirionBinary = process.platform === 'win32'
+  ? resolve(homedir(), 'AppData', 'Local', 'Programs', 'tirion', 'tirion.exe')
+  : resolve(homedir(), '.local', 'bin', 'tirion');
 
 const execute = promisify(execFile);
 const allowed = new Set(['PATH', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA',
@@ -17,7 +23,7 @@ async function save(file: string, data: string) {
 
 function ask(cwd: string, env: NodeJS.ProcessEnv, session: string, prompt: string) {
   return new Promise<number | null>((done, reject) => {
-    const child = spawn('tirion', [
+    const child = spawn(tirionBinary, [
       '--build-provider-profile', 'chatgpt', '--mode', 'build',
       '--session-id', session, '--resume-existing', '--timeout', '600',
       '--access', 'workspace', '--prompt-permission-mode', 'fail-on-ask',
@@ -43,7 +49,7 @@ export async function repair({ base, head, work, evidence, runDir }: Input): Pro
   const state = resolve(runDir, 'repair.json');
   const proposed = { status: 'proposed', detail: 'Local patch only; not validated or merged.', patch };
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => allowed.has(k.toUpperCase())));
-  const git = async (cwd: string, ...args: string[]) => (await execute('git', args, {
+  const git = async (cwd: string, ...args: string[]) => (await execute(gitBinary, args, {
     cwd, env, timeout: 60_000, maxBuffer: 4 * 1024 * 1024, encoding: 'utf8',
   })).stdout;
 
