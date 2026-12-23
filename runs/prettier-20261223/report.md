@@ -1,0 +1,181 @@
+# In progress · prettier-20261223
+
+2026-12-23T14:10:09.311Z → 2026-12-23T15:43:35.210Z · 1.557 h elapsed · 1.318 h successful sample batches
+
+148 inputs: 48 not-judged, 99 regression, 1 refused.
+3 armed kills · 5 restarts · 97 measurement reuses · 3 interrupted retries · 0 finished repeats.
+
+- **Target**: prettier/prettier #12261 · historical replay, c2599d4 → 14a952a
+- **Method**: Cold CLI, 10 A/A and 10 A/B pairs per input. Supplied revision pair; not a blind discovery.
+- **Machine**: Intel Core i7-10510U, 7.85 GiB RAM, Windows 11, Node 24.13.1
+- **Repair**: One local Tirion proposal, parked during the run. No PR or merge.
+- **Proof**: Rebuild passed (580.670 s). Integration exited 1 (14.298 s). Performance not reached during the run.
+- **Follow-up**: Outside the run: the proof setup was at fault. Correctly built, the patch matches the parent on integration tests and measured -1.4% [-4.2%, +1.9%] over 40 pairs. See follow-up.json.
+- **Catchpole gate**: not checked: no analysis for f7b4ed049288970c5a2d1babe1f18b21ef3043bc
+- **Reconciliation**: 2026-12-23T14:55:16.725Z • main f7b4ed0 passed, 84.9% new coverage, 0 open issues.
+- **Patch gate**: Not checked. No verified target analysis.
+- **Limitations**: One historical case. No blind bisection, verified releases or backports in this run. Power reported discharging at 14:46 UTC. Six hours before the cutoff impossible.
+
+## Evidence
+
+[Derived log](run.log.jsonl) · [Data](night.json) · 2 local path redactions; original chain verified through entry 3973.
+[Tirion proposal](repair.patch) · [Manual follow-up](follow-up.json) · [Later gate check](reconciliation.json) · [Issue](https://github.com/prettier/prettier/issues/12261)
+
+## Interruptions
+
+- 2026-12-23T14:34:56.091Z — Armed SIGKILL 1/3
+- 2026-12-23T14:35:07.172Z — Unexpected exit 1
+- 2026-12-23T14:35:16.366Z — Unexpected exit 1
+- 2026-12-23T14:38:11.106Z — Armed SIGKILL 2/3
+- 2026-12-23T14:41:47.003Z — Armed SIGKILL 3/3
+
+## Inputs
+
+- [tests/format/markdown/heading/hash-sign.md](samples-0.json) — not-judged: 163.31% [134.34%, 250.29%], noise 33.73%, threshold 67.47%
+- [tests/format/markdown/spec/example-252.md](samples-1.json) — not-judged: 137.13% [110.87%, 257.95%], noise 18.24%, threshold 36.47%
+- [tests/format/markdown/spec/example-305.md](samples-2.json) — not-judged: 184.87% [118.23%, 232.60%], noise 15.99%, threshold 31.98%
+- [tests/format/js/objects/assignment-expression/object-property.js](samples-3.json) — not-judged: 135.58% [73.49%, 264.97%], noise 16.65%, threshold 33.29%
+- [tests/format/flow-repo/declaration_files_incremental_haste_name_reducers/A.js](samples-4.json) — not-judged: 146.21% [100.70%, 270.97%], noise 11.47%, threshold 22.95%
+- [tests/format/flow-repo/new_spread/type_optional.js](samples-5.json) — regression: 166.72% [101.21%, 236.40%], noise 2.68%, threshold 5.36%
+- [tests/format/markdown/spec/example-585.md](samples-6.json) — regression: 164.72% [138.16%, 172.75%], noise 4.00%, threshold 8.00%
+- [tests/format/flow-repo/commonjs/Rel.js](samples-7.json) — regression: 166.69% [150.34%, 197.94%], noise 6.71%, threshold 13.42%
+- [tests/format/markdown/spec/example-574.md](samples-8.json) — regression: 158.22% [128.12%, 189.35%], noise 3.63%, threshold 7.26%
+- [tests/format/markdown/spec/example-558.md](samples-9.json) — regression: 160.07% [122.58%, 178.87%], noise 4.06%, threshold 8.11%
+- [tests/format/markdown/footnote/simple.md](samples-10.json) — regression: 162.29% [133.35%, 220.91%], noise 5.35%, threshold 10.69%
+- [tests/format/flow-repo/multiflow/jsx.js](samples-11.json) — regression: 164.77% [128.14%, 176.63%], noise 4.22%, threshold 8.45%
+- [tests/format/js/multiparser-markdown/0-indent.js](samples-12.json) — regression: 166.05% [134.11%, 200.79%], noise 5.06%, threshold 10.12%
+- [tests/format/js/multiparser-graphql/expressions.js](samples-13.json) — regression: 167.99% [146.47%, 180.32%], noise 3.67%, threshold 7.33%
+- [tests/format/js/method-chain/break-last-member.js](samples-14.json) — regression: 170.85% [164.43%, 203.97%], noise 2.98%, threshold 5.97%
+- [tests/format/json/json/pass1.json](samples-15.json) — regression: 165.47% [111.38%, 199.76%], noise 5.20%, threshold 10.40%
+- [tests/format/graphql/newline/schema.graphql](samples-16.json) — regression: 164.78% [151.46%, 226.86%], noise 6.81%, threshold 13.62%
+- [src/language-js/print/call-arguments.js](samples-17.json) — regression: 95.26% [43.19%, 113.33%], noise 2.21%, threshold 4.42%
+- [tests/format/flow-repo/predicates-inferred/simple-predicate-func.js](samples-18.json) — not-judged: 145.82% [99.59%, 192.98%], noise 10.25%, threshold 20.50%
+- [tests/format/flow-repo/union/test.js](samples-19.json) — regression: 168.58% [73.63%, 207.12%], noise 6.79%, threshold 13.58%
+- [tests/format/js/assignment/issue-7091.js](samples-20.json) — not-judged: 159.65% [103.35%, 218.50%], noise 11.48%, threshold 22.97%
+- [tests/format/css/empty/empty.css](samples-21.json) — not-judged: 164.51% [158.28%, 250.00%], noise 11.76%, threshold 23.52%
+- [tests/integration/cli/patterns/other-supported-file.css](samples-22.json) — regression: 160.91% [133.67%, 189.64%], noise 4.21%, threshold 8.42%
+- [tests/format/markdown/spec/example-240.md](samples-23.json) — regression: 168.96% [122.22%, 210.49%], noise 1.58%, threshold 3.16%
+- [tests/format/js/partial-application/test.js](samples-24.json) — regression: 167.78% [153.08%, 201.21%], noise 5.90%, threshold 11.79%
+- [tests/format/graphql/prettier-ignore/prettier-ignore-comment.graphql](samples-25.json) — regression: 161.93% [114.67%, 269.23%], noise 7.23%, threshold 14.46%
+- [tests/format/markdown/splitCjkText/korean.md](samples-26.json) — regression: 167.52% [87.39%, 284.10%], noise 5.70%, threshold 11.41%
+- [tests/format/flow-repo/union_new/test8.js](samples-27.json) — regression: 157.05% [107.35%, 215.36%], noise 4.06%, threshold 8.12%
+- [tests/format/markdown/spec/example-76.md](samples-28.json) — regression: 169.51% [116.06%, 183.06%], noise 8.08%, threshold 16.16%
+- [tests/format/flow-repo/annot/issue-530.js](samples-29.json) — regression: 157.77% [135.15%, 190.07%], noise 4.89%, threshold 9.78%
+- [tests/format/js/last-argument-expansion/issue-7518.js](samples-30.json) — regression: 174.25% [144.98%, 214.70%], noise 8.57%, threshold 17.14%
+- [tests/format/markdown/spec/example-395.md](samples-31.json) — regression: 138.11% [102.89%, 225.46%], noise 6.95%, threshold 13.90%
+- [tests/format/flow-repo/es6modules/ES6_Default_AnonClass2.js](samples-32.json) — regression: 152.89% [72.40%, 202.94%], noise 6.17%, threshold 12.33%
+- [tests/format/flow-repo/declare_export/ES6_ExportAllFromMulti.js](samples-33.json) — not-judged: 158.34% [113.55%, 284.55%], noise 10.44%, threshold 20.87%
+- [tests/format/flow-repo/type_only_vars/A.js](samples-34.json) — not-judged: 149.77% [117.69%, 185.32%], noise 11.14%, threshold 22.28%
+- [tests/format/flow-repo/more_react/API.react.js](samples-35.json) — regression: 177.72% [78.08%, 252.95%], noise 3.31%, threshold 6.61%
+- [tests/format/js/binary-expressions/comment.js](samples-36.json) — regression: 170.31% [96.03%, 195.59%], noise 7.65%, threshold 15.30%
+- [tests/format/typescript/comments/types.ts](samples-37.json) — regression: 165.95% [127.74%, 184.80%], noise 1.28%, threshold 3.00%
+- [tests/format/markdown/spec/example-165.md](samples-38.json) — regression: 162.16% [93.87%, 209.32%], noise 9.66%, threshold 19.32%
+- [tests/format/markdown/spec/example-539.md](samples-39.json) — regression: 162.03% [21.06%, 194.42%], noise 4.30%, threshold 8.61%
+- [tests/format/js/arrays/numbers-with-trailing-comments.js](samples-40.json) — regression: 165.73% [129.10%, 232.66%], noise 8.73%, threshold 17.46%
+- [tests/format/js/import/long-line.js](samples-41.json) — regression: 167.76% [41.45%, 203.92%], noise 5.50%, threshold 11.00%
+- [tests/format/markdown/wiki-link/end-of-line.md](samples-42.json) — not-judged: 164.96% [127.78%, 252.20%], noise 11.74%, threshold 23.49%
+- [tests/format/flow-repo/dump-types/test.js](samples-43.json) — regression: 166.87% [100.49%, 269.94%], noise 9.65%, threshold 19.30%
+- [tests/format/markdown/spec/example-433.md](samples-44.json) — not-judged: 165.32% [132.55%, 229.52%], noise 22.83%, threshold 45.67%
+- [tests/format/flow-repo/cycle/A.js](samples-45.json) — not-judged: 203.00% [116.40%, 345.91%], noise 18.45%, threshold 36.90%
+- [tests/format/js/decorators/mixed.js](samples-46.json) — not-judged: 171.14% [130.42%, 200.14%], noise 16.67%, threshold 33.35%
+- [tests/format/markdown/spec/example-360.md](samples-47.json) — not-judged: 174.64% [120.30%, 198.16%], noise 20.37%, threshold 40.74%
+- [src/language-css/options.js](samples-48.json) — not-judged: 94.54% [5.05%, 368.62%], noise 25.90%, threshold 51.80%
+- [tests/format/flow-repo/core_tests/regexp.js](samples-49.json) — not-judged: 121.68% [48.12%, 195.69%], noise 10.91%, threshold 21.81%
+- [tests/integration/__tests__/patterns-glob.js](samples-50.json) — not-judged: 132.98% [99.65%, 152.73%], noise 14.18%, threshold 28.36%
+- [tests/format/flow-repo/predicates-abstract/sanity-filter.js](samples-51.json) — not-judged: 150.13% [85.95%, 216.41%], noise 12.58%, threshold 25.16%
+- [tests/format/js/babel-plugins/export-default-from.js](samples-52.json) — regression: 193.36% [90.81%, 229.02%], noise 9.70%, threshold 19.41%
+- [tests/format/js/preserve-line/argument-list.js](samples-53.json) — regression: 151.27% [113.77%, 201.75%], noise 5.62%, threshold 11.24%
+- [src/language-js/print/jsx.js](samples-54.json) — not-judged: 91.30% [24.81%, 112.63%], noise 13.78%, threshold 27.56%
+- [tests/format/flow-repo/get-def/library.js](samples-55.json) — not-judged: 187.32% [142.73%, 217.11%], noise 10.19%, threshold 20.38%
+- [tests/format/flow-repo/seal/imp.js](samples-56.json) — regression: 174.02% [131.89%, 190.95%], noise 5.33%, threshold 10.66%
+- [tests/format/markdown/spec/example-519.md](samples-57.json) — regression: 174.53% [111.97%, 209.66%], noise 8.60%, threshold 17.21%
+- [tests/format/markdown/spec/example-425.md](samples-58.json) — regression: 156.38% [72.36%, 214.19%], noise 3.66%, threshold 7.31%
+- [tests/format/flow-repo/name_prop/class.js](samples-59.json) — not-judged: 167.63% [139.41%, 196.28%], noise 11.29%, threshold 22.59%
+- [tests/integration/cli/with-shebang/issue1890.js](samples-60.json) — regression: 164.21% [149.59%, 251.03%], noise 7.60%, threshold 15.19%
+- [tests/format/misc/embedded_language_formatting/in-html/front-matter-yaml.html](samples-61.json) — regression: 162.18% [133.88%, 175.46%], noise 1.97%, threshold 3.94%
+- [tests/format/markdown/spec/example-508.md](samples-62.json) — regression: 179.20% [146.71%, 205.48%], noise 6.37%, threshold 12.74%
+- [tests/format/jsx/newlines/windows.js](samples-63.json) — regression: 162.56% [147.86%, 186.32%], noise 3.16%, threshold 6.32%
+- [tests/format/markdown/spec/example-431.md](samples-64.json) — regression: 171.67% [97.63%, 199.17%], noise 9.25%, threshold 18.49%
+- [tests/format/flow-repo/refi/bound.js](samples-65.json) — regression: 174.06% [166.11%, 216.85%], noise 4.98%, threshold 9.96%
+- [tests/format/markdown/spec/example-167.md](samples-66.json) — regression: 183.14% [168.78%, 217.80%], noise 7.19%, threshold 14.38%
+- [tests/format/markdown/spec/example-488.md](samples-67.json) — not-judged: 172.33% [165.85%, 428.90%], noise 10.41%, threshold 20.81%
+- [tests/format/markdown/spec/example-163.md](samples-68.json) — not-judged: 187.38% [96.06%, 282.77%], noise 13.57%, threshold 27.15%
+- [tests/format/js/binary-expressions/return.js](samples-69.json) — regression: 136.27% [118.60%, 230.29%], noise 4.18%, threshold 8.36%
+- [tests/format/flow-repo/more_react/JSX.js](samples-70.json) — regression: 148.45% [92.73%, 186.78%], noise 5.65%, threshold 11.29%
+- [tests/format/js/module-blocks/module-blocks.js](samples-71.json) — not-judged: 151.69% [109.34%, 199.24%], noise 15.33%, threshold 30.67%
+- [tests/format/flow-repo/poly_class_export/A.js](samples-72.json) — regression: 150.96% [128.61%, 202.22%], noise 7.20%, threshold 14.40%
+- [tests/format/js/bind-expressions/await.js](samples-73.json) — not-judged: 146.44% [65.55%, 243.88%], noise 12.51%, threshold 25.01%
+- [tests/format/markdown/spec/example-52.md](samples-74.json) — regression: 173.80% [121.10%, 248.81%], noise 4.41%, threshold 8.82%
+- [tests/format/typescript/compiler/commentInNamespaceDeclarationWithIdentifierPathName.ts](samples-75.json) — not-judged: 140.64% [80.88%, 178.95%], noise 12.56%, threshold 25.13%
+- [tests/format/json/with-comment/block-comment.json](samples-76.json) — regression: 164.27% [93.84%, 229.31%], noise 8.50%, threshold 17.00%
+- [tests/format/markdown/spec/example-372.md](samples-77.json) — regression: 164.35% [89.26%, 190.38%], noise 9.83%, threshold 19.65%
+- [tests/format/markdown/spec/remark-bug/example-389.md](samples-78.json) — not-judged: 145.91% [103.69%, 180.49%], noise 12.47%, threshold 24.94%
+- [tests/format/markdown/spec/example-570.md](samples-79.json) — not-judged: 160.67% [117.89%, 196.71%], noise 11.03%, threshold 22.06%
+- [tests/format/js/range/boundary.js](samples-80.json) — regression: 162.29% [56.59%, 176.42%], noise 5.63%, threshold 11.25%
+- [tests/format/js/method-chain/issue-3594.js](samples-81.json) — not-judged: 165.05% [106.30%, 199.27%], noise 11.62%, threshold 23.24%
+- [tests/format/js/classes/member.js](samples-82.json) — regression: 132.33% [90.79%, 170.27%], noise 4.69%, threshold 9.38%
+- [tests/format/flow-repo/new_react/props.js](samples-83.json) — regression: 142.18% [106.88%, 173.54%], noise 7.54%, threshold 15.08%
+- [tests/format/markdown/spec/example-505.md](samples-84.json) — not-judged: 159.57% [91.93%, 211.11%], noise 10.45%, threshold 20.90%
+- [tests/format/markdown/spec/example-363.md](samples-85.json) — not-judged: 147.50% [106.46%, 179.79%], noise 12.09%, threshold 24.17%
+- [tests/format/flow-repo/declare_export/CommonJS_Named.js](samples-86.json) — regression: 149.26% [32.88%, 231.63%], noise 9.82%, threshold 19.64%
+- [tests/format/js/arrays/numbers-negative.js](samples-87.json) — not-judged: 147.47% [109.98%, 194.64%], noise 11.36%, threshold 22.72%
+- [tests/format/flow-repo/generators/class_failure.js](samples-88.json) — regression: 172.24% [112.78%, 197.55%], noise 5.51%, threshold 11.01%
+- [tests/integration/cli/ignore-in-subdirectories/web1/should-not-ignore.js](samples-89.json) — regression: 162.91% [134.03%, 219.54%], noise 7.77%, threshold 15.54%
+- [tests/format/flow-repo/union_new/test5.js](samples-90.json) — regression: 164.42% [140.84%, 376.00%], noise 4.48%, threshold 8.96%
+- [tests/format/typescript/conformance/classes/classDeclarations/classAbstractKeyword/classAbstractInheritance.ts](samples-91.json) — regression: 185.86% [126.14%, 212.24%], noise 6.55%, threshold 13.10%
+- [tests/format/flow-repo/incremental_basic/b.js](samples-92.json) — regression: 161.72% [129.63%, 242.20%], noise 8.07%, threshold 16.14%
+- [tests/format/flow-repo/suppress/C.js](samples-93.json) — regression: 169.21% [142.79%, 553.42%], noise 6.63%, threshold 13.26%
+- [tests/format/html/basics/empty-doc.html](samples-94.json) — not-judged: 163.08% [150.71%, 191.45%], noise 26.93%, threshold 53.85%
+- [tests/format/markdown/multiparser-css/css-comment.md](samples-95.json) — regression: 158.60% [115.99%, 198.49%], noise 5.19%, threshold 10.37%
+- [tests/format/markdown/thematicBreak/simple.md](samples-96.json) — regression: 169.02% [111.82%, 237.20%], noise 5.33%, threshold 10.67%
+- [tests/format/flow-repo/rec/test5.js](samples-97.json) — regression: 180.74% [139.60%, 232.45%], noise 8.46%, threshold 16.91%
+- [tests/format/flow/quote-props/with_numbers.js](samples-98.json) — regression: 182.81% [63.52%, 354.18%], noise 9.99%, threshold 19.98%
+- [tests/format/markdown/spec/example-80.md](samples-99.json) — regression: 178.47% [120.26%, 196.56%], noise 3.82%, threshold 7.65%
+- [tests/format/js/template-literals/styled-components-with-expressions.js](samples-100.json) — not-judged: 168.66% [134.08%, 249.18%], noise 10.02%, threshold 20.03%
+- [tests/format/flow/ignore/type-cast-expression.js](samples-101.json) — not-judged: 169.57% [66.46%, 214.11%], noise 17.65%, threshold 35.31%
+- [tests/format/typescript/custom/declare/declareModifier.d.ts](samples-102.json) — regression: 184.79% [141.03%, 276.77%], noise 9.95%, threshold 19.89%
+- [tests/format/html/whitespace/break-tags.html](samples-103.json) — not-judged: 176.88% [112.21%, 298.74%], noise 25.52%, threshold 51.03%
+- [tests/format/flow-repo/arith/exponent.js](samples-104.json) — regression: 173.50% [155.33%, 222.04%], noise 4.86%, threshold 9.72%
+- [tests/format/markdown/spec/example-352.md](samples-105.json) — regression: 202.14% [133.40%, 248.66%], noise 7.04%, threshold 14.07%
+- [tests/format/flow/enums-unknown-members/enum-unknown-members-empty.js](samples-106.json) — regression: 197.04% [160.68%, 319.95%], noise 8.55%, threshold 17.09%
+- [tests/format/markdown/spec/example-176.md](samples-107.json) — regression: 168.29% [115.59%, 201.33%], noise 3.77%, threshold 7.54%
+- [tests/format/flow-repo/fetch/urlsearchparams.js](samples-108.json) — regression: 188.90% [159.00%, 271.68%], noise 9.30%, threshold 18.60%
+- [tests/format/js/require/require.js](samples-109.json) — regression: 166.83% [58.39%, 238.49%], noise 6.53%, threshold 13.06%
+- [tests/format/typescript/conformance/types/tuple/wideningTuples6.ts](samples-110.json) — regression: 174.95% [145.38%, 277.05%], noise 7.56%, threshold 15.12%
+- [tests/format/markdown/spec/example-466.md](samples-111.json) — not-judged: 171.17% [56.67%, 206.62%], noise 10.53%, threshold 21.06%
+- [src/language-js/print/block.js](samples-112.json) — regression: 99.04% [61.41%, 126.89%], noise 8.54%, threshold 17.08%
+- [tests/format/markdown/spec/example-394.md](samples-113.json) — regression: 166.83% [146.15%, 192.59%], noise 2.89%, threshold 5.78%
+- [tests/format/flow-repo/declare_export/ES6_ExportFrom_Intermediary2.js](samples-114.json) — regression: 181.76% [142.77%, 195.32%], noise 8.72%, threshold 17.45%
+- [tests/format/flow-repo/refi/heap.js](samples-115.json) — regression: 173.94% [146.47%, 204.51%], noise 4.27%, threshold 8.53%
+- [tests/format/markdown/spec/example-3.md](samples-116.json) — regression: 181.23% [149.24%, 271.50%], noise 7.24%, threshold 14.48%
+- [tests/format/markdown/spec/example-358.md](samples-117.json) — regression: 184.73% [131.91%, 313.49%], noise 4.41%, threshold 8.81%
+- [tests/format/flow-repo/union/yuge.js](samples-118.json) — regression: 183.03% [72.85%, 242.67%], noise 4.49%, threshold 8.98%
+- [tests/format/typescript/conditional-types/infer-type.ts](samples-119.json) — not-judged: 169.65% [140.11%, 192.88%], noise 10.24%, threshold 20.48%
+- [tests/format/markdown/spec/example-247.md](samples-120.json) — regression: 185.60% [153.85%, 216.06%], noise 6.92%, threshold 13.84%
+- [tests/format/flow-repo/union_new/test3.js](samples-121.json) — regression: 179.41% [148.89%, 245.49%], noise 4.83%, threshold 9.66%
+- [tests/format/markdown/spec/example-413.md](samples-122.json) — not-judged: 232.81% [1.44%, 574.90%], noise 10.38%, threshold 20.76%
+- [tests/format/misc/require-pragma/markdown/with-pragma-in-multiline.md](samples-123.json) — not-judged: 182.12% [35.14%, 977.66%], noise 21.04%, threshold 42.08%
+- [tests/format/markdown/wiki-link/extra-brackets-trailing.md](samples-124.json) — regression: 179.85% [100.02%, 375.77%], noise 6.88%, threshold 13.75%
+- [tests/format/js/babel-plugins/bigint.js](samples-125.json) — not-judged: 183.79% [-43.91%, 277.90%], noise 29.26%, threshold 58.53%
+- [tests/format/html/css/simple.html](samples-126.json) — not-judged: 185.46% [29.03%, 641.89%], noise 35.01%, threshold 70.02%
+- [tests/format/js/empty-statement/no-newline.js](samples-127.json) — not-judged: 142.98% [9.01%, 241.85%], noise 64.83%, threshold 129.67%
+- [tests/format/markdown/spec/example-222.md](samples-128.json) — not-judged: 192.78% [114.23%, 236.88%], noise 13.04%, threshold 26.09%
+- [tests/format/js/assignment/issue-5610.js](samples-129.json) — regression: 153.25% [98.18%, 277.51%], noise 7.01%, threshold 14.03%
+- [tests/format/flow-repo/return_new/test2.js](samples-130.json) — regression: 198.55% [136.91%, 304.76%], noise 6.54%, threshold 13.09%
+- [tests/format/markdown/spec/example-592.md](samples-131.json) — not-judged: 163.15% [81.78%, 224.53%], noise 12.46%, threshold 24.91%
+- [tests/format/markdown/spec/example-344.md](samples-132.json) — regression: 169.18% [120.04%, 250.08%], noise 6.39%, threshold 12.78%
+- [tests/format/flow-repo/config_module_name_mapper_PROJECT_ROOT-1.0/src/testmodule.js](samples-133.json) — regression: 176.69% [154.29%, 257.98%], noise 5.18%, threshold 10.37%
+- [tests/format/html/tags/textarea.html](samples-134.json) — regression: 190.41% [132.19%, 245.11%], noise 4.21%, threshold 8.42%
+- [tests/format/markdown/spec/example-70.md](samples-135.json) — regression: 180.34% [110.50%, 227.79%], noise 5.27%, threshold 10.55%
+- [tests/format/flow-repo/union_new/issue-1462-ii.js](samples-136.json) — regression: 184.88% [133.86%, 283.07%], noise 8.29%, threshold 16.57%
+- [tests/format/markdown/spec/example-326.md](samples-137.json) — regression: 153.68% [42.01%, 261.95%], noise 7.07%, threshold 14.13%
+- [tests/format/js/exports/test.js](samples-138.json) — regression: 139.57% [79.91%, 222.92%], noise 6.05%, threshold 12.11%
+- [tests/format/flow-repo/suggest/suggest.js](samples-139.json) — not-judged: 194.06% [128.28%, 236.68%], noise 11.42%, threshold 22.83%
+- [tests/format/flow-repo/facebookisms/Bar.js](samples-140.json) — regression: 174.32% [65.39%, 293.68%], noise 7.51%, threshold 15.01%
+- [tests/format/css/atrule/import.css](samples-141.json) — refused: 198.15% [-10.69%, 455.73%], noise 9.97%, threshold 19.94%
+- [tests/format/jsx/jsx/object-property.js](samples-142.json) — not-judged: 203.33% [145.18%, 327.47%], noise 21.13%, threshold 42.26%
+- [tests/format/js/method-chain/computed-merge.js](samples-143.json) — regression: 155.10% [67.31%, 335.37%], noise 7.07%, threshold 14.15%
+- [tests/format/markdown/table/escape.md](samples-144.json) — regression: 169.60% [152.32%, 199.99%], noise 5.87%, threshold 11.75%
+- [tests/integration/__tests__/cursor-offset.js](samples-145.json) — regression: 131.70% [90.05%, 143.46%], noise 3.88%, threshold 7.75%
+- [tests/format/js/range/different-levels.js](samples-146.json) — regression: 164.06% [124.15%, 242.30%], noise 5.10%, threshold 10.20%
+- [tests/format/json/json/single-quote.json](samples-147.json) — regression: 168.85% [147.75%, 205.18%], noise 4.51%, threshold 9.02%

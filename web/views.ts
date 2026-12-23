@@ -53,7 +53,7 @@ function home(e: Evidence) {
       `<div class="rail">${outcome(refusal, c)}${effect(refusal)}</div><h3 class="filename">${esc(refusal.file)}</h3>
       ${meta([[d.measures[1], interval(refusal)], [d.measures[2], pct(refusal.threshold, false)]])}${link(`${detail}?sample=${refusal.sample}`, d.pair, 'text-link')}`, true) : ''}
     ${e.night.data ? stage('03 / Recovery', h.recovery, h.recovered, totals(e.night) + link('/plug', ui.plug, 'text-link')) : ''}
-    ${hasCase ? stage('04 / Proof', h.proof, h.parking, `<div class="rail"><strong>${d.fix}</strong><span class="mono slower">EXIT 1</span></div><p>${d.gateText}</p>${link(detail + '#proof', ui.detail, 'text-link')}`, true) : ''}
+    ${hasCase ? stage('04 / Proof', h.proof, h.parking, `<div class="rail"><strong>${d.followUp}</strong><span class="mono">−1.4%</span></div><p>${h.followUp}</p>${link(detail + '#proof', ui.detail, 'text-link')}`, true) : ''}
     ${e.replay.length ? stage('05 / Replay', h.replay, h.limits, replayTable(e) + link('/replay', r.title, 'text-link')) : ''}`;
 }
 
@@ -125,7 +125,7 @@ function casePage(e: Evidence) {
     ${row ? `<section id="measure" data-source="${source}" data-current="${row.sample}"><label hidden>${d.input}<select id="sample">${rows.map(v => `<option value="${v.sample}"${v === row ? ' selected' : ''}>${esc(v.file)}</option>`).join('')}</select></label>
     <div id="reading" aria-live="polite">${measurement(row, e.samples.get(row.sample), c, source)}</div><p class="muted">${d.reading}</p></section>` : ''}
     ${row?.verdict === 'regression' ? `<section id="proof" class="block">${section('02 / Prover', d.fix)}<div class="two"><div><h3 class="slower">${d.decision}</h3>
-    ${meta([[d.patch, info.Repair ?? ui.unavailable], [d.proof, info.Proof ?? ui.unavailable]])}${fileLink(e, `${id}/repair.patch`, ui.repair)}</div>
+    ${meta([[d.patch, info.Repair ?? ui.unavailable], [d.proof, info.Proof ?? ui.unavailable], [d.followUp, info['Follow-up'] ?? ui.unavailable]])}${fileLink(e, `${id}/repair.patch`, ui.repair)} ${fileLink(e, `${id}/follow-up.json`, ui.followUp)}</div>
     <div><h3>${d.gate}</h3><p>${d.gateText}</p>${meta([[d.main, info['Catchpole gate'] ?? ui.unavailable], [d.target, info['Patch gate'] ?? ui.unavailable]])}</div></div>
     <p>${d.attribution} ${d.releases}</p></section>` : ''}
     ${meta(Object.entries(info).filter(([k]) => ['Method', 'Machine', 'Reconciliation', 'Limitations'].includes(k)))}

@@ -1,0 +1,13 @@
+{
+  "project": "TheWeirdDee_catchpole",
+  "branch": "main",
+  "revision": "f7b4ed049288970c5a2d1babe1f18b21ef3043bc",
+  "original": "not checked: no analysis for f7b4ed049288970c5a2d1babe1f18b21ef3043bc",
+  "observed": "2026-12-23T14:55:16.725Z",
+  "analysis": "6e91b693-c5bb-4fbb-b962-b721ab6eb9b0",
+  "status": "OK",
+  "coverage": 84.9,
+  "open": 0,
+  "ci": "https://github.com/TheWeirdDee/catchpole/actions/runs/51352167179",
+  "scope": "Catchpole only; not a repair gate"
+}

@@ -1,0 +1,578 @@
+{
+  "scope": "Manual follow-up on 2026-12-23, after the unattended run had parked the patch. Not part of the run log. The benchmark was running on the same machine.",
+  "patchSha256": "9f091ed74e06e46881af6db57e061d62a0dc95fd49156a92873484c16eb5f37f",
+  "causes": [
+    "The integration setup calls yarn, which was not on PATH. Jest exited before running any test.",
+    "The proof linked node_modules with a junction. Unpatched source built that way also produced different parser bundles (3 of 3 rebuilds of the YAML and Markdown bundles)."
+  ],
+  "integration": {
+    "command": "jest tests/integration --runInBand --ci, NODE_ENV=production, NPM_CLIENT=npm",
+    "parent": {
+      "failed": 1,
+      "passed": 1333,
+      "total": 1334
+    },
+    "regressed": {
+      "failed": 1,
+      "passed": 1333,
+      "total": 1334
+    },
+    "patchedWithLinkedModules": {
+      "failed": 14,
+      "passed": 1298,
+      "total": 1312
+    },
+    "patchedWithCopiedModules": {
+      "failed": 1,
+      "passed": 1333,
+      "total": 1334
+    },
+    "sharedFailure": "cosmiconfig: Invalid json file. The snapshot expects an older Node JSON error message."
+  },
+  "recovery": [
+    {
+      "rounds": 10,
+      "outcome": "not proven: upper bound above threshold",
+      "at": "2026-12-23T15:41:24.005Z",
+      "row": {
+        "file": "tests/format/flow-repo/new_spread/type_optional.js",
+        "effect": 0.03850510687443515,
+        "noise": 0.0506626218650042,
+        "threshold": 0.1013252437300084,
+        "low": -0.0034822442831029224,
+        "high": 0.11510469860303577,
+        "verdict": "refused"
+      },
+      "sample": {
+        "file": "tests/format/flow-repo/new_spread/type_optional.js",
+        "aa": [
+          {
+            "left": 445.25190000000003,
+            "right": 428.5014,
+            "order": "AB"
+          },
+          {
+            "left": 392.52070000000003,
+            "right": 428.61069999999995,
+            "order": "BA"
+          },
+          {
+            "left": 538.7824999999998,
+            "right": 414.45380000000023,
+            "order": "AB"
+          },
+          {
+            "left": 426.4108000000001,
+            "right": 419.50660000000016,
+            "order": "BA"
+          },
+          {
+            "left": 417.99339999999984,
+            "right": 387.7412999999997,
+            "order": "AB"
+          },
+          {
+            "left": 424.28670000000056,
+            "right": 422.8125,
+            "order": "BA"
+          },
+          {
+            "left": 404.60230000000047,
+            "right": 406.28769999999986,
+            "order": "AB"
+          },
+          {
+            "left": 417.9219000000003,
+            "right": 393.3888999999999,
+            "order": "BA"
+          },
+          {
+            "left": 395.1332000000002,
+            "right": 386.9309999999996,
+            "order": "AB"
+          },
+          {
+            "left": 391.6310999999987,
+            "right": 505.53650000000016,
+            "order": "BA"
+          }
+        ],
+        "ab": [
+          {
+            "left": 402.83809999999903,
+            "right": 423.76340000000164,
+            "order": "AB"
+          },
+          {
+            "left": 396.14890000000014,
+            "right": 409.84230000000025,
+            "order": "BA"
+          },
+          {
+            "left": 377.5596999999998,
+            "right": 456.6293000000005,
+            "order": "AB"
+          },
+          {
+            "left": 431.8621999999996,
+            "right": 450.1985999999997,
+            "order": "BA"
+          },
+          {
+            "left": 455.54399999999987,
+            "right": 460.08030000000144,
+            "order": "AB"
+          },
+          {
+            "left": 430.7617000000009,
+            "right": 437.2587999999996,
+            "order": "BA"
+          },
+          {
+            "left": 407.6836000000003,
+            "right": 398.83370000000104,
+            "order": "AB"
+          },
+          {
+            "left": 419.1232,
+            "right": 379.0536000000011,
+            "order": "BA"
+          },
+          {
+            "left": 403.16090000000077,
+            "right": 472.52540000000045,
+            "order": "AB"
+          },
+          {
+            "left": 646.9092999999993,
+            "right": 721.3716000000004,
+            "order": "BA"
+          }
+        ],
+        "durationMs": 17439.3713
+      }
+    },
+    {
+      "rounds": 40,
+      "outcome": "recovered: upper bound within threshold",
+      "at": "2026-12-23T15:43:10.234Z",
+      "row": {
+        "file": "tests/format/flow-repo/new_spread/type_optional.js",
+        "effect": -0.013788871894032198,
+        "noise": 0.039850721143591075,
+        "threshold": 0.07970144228718215,
+        "low": -0.0422153538819197,
+        "high": 0.019225053185129765,
+        "verdict": "no-change"
+      },
+      "sample": {
+        "file": "tests/format/flow-repo/new_spread/type_optional.js",
+        "aa": [
+          {
+            "left": 721.4647,
+            "right": 679.7275999999999,
+            "order": "AB"
+          },
+          {
+            "left": 671.2345999999998,
+            "right": 670.1269000000002,
+            "order": "BA"
+          },
+          {
+            "left": 851.3204000000001,
+            "right": 934.2017000000001,
+            "order": "AB"
+          },
+          {
+            "left": 659.1683999999996,
+            "right": 635.0120999999999,
+            "order": "BA"
+          },
+          {
+            "left": 590.9758999999995,
+            "right": 603.2022000000006,
+            "order": "AB"
+          },
+          {
+            "left": 658.1966999999995,
+            "right": 678.3693000000003,
+            "order": "BA"
+          },
+          {
+            "left": 680.7483000000011,
+            "right": 653.5200999999997,
+            "order": "AB"
+          },
+          {
+            "left": 646.7891,
+            "right": 598.7183000000005,
+            "order": "BA"
+          },
+          {
+            "left": 645.3089,
+            "right": 654.9042000000009,
+            "order": "AB"
+          },
+          {
+            "left": 662.7250999999997,
+            "right": 648.9197999999997,
+            "order": "BA"
+          },
+          {
+            "left": 956.5319999999992,
+            "right": 655.5516000000007,
+            "order": "AB"
+          },
+          {
+            "left": 579.6306999999997,
+            "right": 618.0756999999994,
+            "order": "BA"
+          },
+          {
+            "left": 603.7639000000017,
+            "right": 617.3163000000022,
+            "order": "AB"
+          },
+          {
+            "left": 1048.2497999999978,
+            "right": 1083.3876999999993,
+            "order": "BA"
+          },
+          {
+            "left": 776.737000000001,
+            "right": 795.7582999999977,
+            "order": "AB"
+          },
+          {
+            "left": 594.7786000000015,
+            "right": 740.8487999999998,
+            "order": "BA"
+          },
+          {
+            "left": 556.6983,
+            "right": 627.1520999999993,
+            "order": "AB"
+          },
+          {
+            "left": 680.4827000000005,
+            "right": 570.5830999999998,
+            "order": "BA"
+          },
+          {
+            "left": 642.8879000000015,
+            "right": 648.4477000000006,
+            "order": "AB"
+          },
+          {
+            "left": 704.620799999997,
+            "right": 621.3839000000007,
+            "order": "BA"
+          },
+          {
+            "left": 676.2794000000031,
+            "right": 670.4683999999979,
+            "order": "AB"
+          },
+          {
+            "left": 659.5645000000004,
+            "right": 720.9864999999991,
+            "order": "BA"
+          },
+          {
+            "left": 645.1464999999989,
+            "right": 647.0923999999977,
+            "order": "AB"
+          },
+          {
+            "left": 690.6930000000029,
+            "right": 662.7299999999996,
+            "order": "BA"
+          },
+          {
+            "left": 648.2526999999973,
+            "right": 684.0449999999983,
+            "order": "AB"
+          },
+          {
+            "left": 660.5221999999994,
+            "right": 653.1995000000024,
+            "order": "BA"
+          },
+          {
+            "left": 690.2884000000049,
+            "right": 667.4190999999992,
+            "order": "AB"
+          },
+          {
+            "left": 641.6785999999993,
+            "right": 669.9595000000045,
+            "order": "BA"
+          },
+          {
+            "left": 659.3145999999979,
+            "right": 664.5999999999985,
+            "order": "AB"
+          },
+          {
+            "left": 627.8268000000025,
+            "right": 662.6071000000011,
+            "order": "BA"
+          },
+          {
+            "left": 641.4438999999984,
+            "right": 641.1183999999994,
+            "order": "AB"
+          },
+          {
+            "left": 781.4544999999998,
+            "right": 696.0492999999988,
+            "order": "BA"
+          },
+          {
+            "left": 683.5773000000045,
+            "right": 702.7926000000007,
+            "order": "AB"
+          },
+          {
+            "left": 630.1424999999945,
+            "right": 694.8983000000007,
+            "order": "BA"
+          },
+          {
+            "left": 733.9356000000043,
+            "right": 667.5292999999947,
+            "order": "AB"
+          },
+          {
+            "left": 680.2764999999999,
+            "right": 686.3280999999988,
+            "order": "BA"
+          },
+          {
+            "left": 642.0804000000062,
+            "right": 613.0228999999963,
+            "order": "AB"
+          },
+          {
+            "left": 603.4700999999986,
+            "right": 593.9113999999972,
+            "order": "BA"
+          },
+          {
+            "left": 611.3542000000016,
+            "right": 608.1722999999984,
+            "order": "AB"
+          },
+          {
+            "left": 629.8631000000023,
+            "right": 678.2059999999983,
+            "order": "BA"
+          }
+        ],
+        "ab": [
+          {
+            "left": 640.8085999999967,
+            "right": 665.6748000000007,
+            "order": "AB"
+          },
+          {
+            "left": 622.4986999999965,
+            "right": 668.2998999999982,
+            "order": "BA"
+          },
+          {
+            "left": 677.8171999999977,
+            "right": 655.7589999999982,
+            "order": "AB"
+          },
+          {
+            "left": 692.8795999999929,
+            "right": 707.6779999999999,
+            "order": "BA"
+          },
+          {
+            "left": 690.209299999995,
+            "right": 671.8427999999985,
+            "order": "AB"
+          },
+          {
+            "left": 745.3406000000032,
+            "right": 683.5747999999949,
+            "order": "BA"
+          },
+          {
+            "left": 682.207699999999,
+            "right": 782.8086000000039,
+            "order": "AB"
+          },
+          {
+            "left": 661.1556999999957,
+            "right": 668.880799999999,
+            "order": "BA"
+          },
+          {
+            "left": 680.8156999999919,
+            "right": 668.1766999999963,
+            "order": "AB"
+          },
+          {
+            "left": 683.6478999999963,
+            "right": 646.6573999999964,
+            "order": "BA"
+          },
+          {
+            "left": 683.531799999997,
+            "right": 646.046399999992,
+            "order": "AB"
+          },
+          {
+            "left": 692.171199999997,
+            "right": 838.6518999999971,
+            "order": "BA"
+          },
+          {
+            "left": 530.5316999999923,
+            "right": 536.155500000008,
+            "order": "AB"
+          },
+          {
+            "left": 431.468200000003,
+            "right": 450.2355000000098,
+            "order": "BA"
+          },
+          {
+            "left": 524.0470999999961,
+            "right": 491.724000000002,
+            "order": "AB"
+          },
+          {
+            "left": 410.9467000000004,
+            "right": 583.3674000000028,
+            "order": "BA"
+          },
+          {
+            "left": 365.51729999999225,
+            "right": 454.9725000000035,
+            "order": "AB"
+          },
+          {
+            "left": 391.9450999999972,
+            "right": 385.8002000000124,
+            "order": "BA"
+          },
+          {
+            "left": 395.3350999999966,
+            "right": 382.06230000000505,
+            "order": "AB"
+          },
+          {
+            "left": 407.85980000000563,
+            "right": 381.0283999999956,
+            "order": "BA"
+          },
+          {
+            "left": 477.08640000000014,
+            "right": 376.3950000000041,
+            "order": "AB"
+          },
+          {
+            "left": 433.3750999999902,
+            "right": 440.7844000000041,
+            "order": "BA"
+          },
+          {
+            "left": 401.7768000000069,
+            "right": 396.9972000000125,
+            "order": "AB"
+          },
+          {
+            "left": 446.26789999999164,
+            "right": 356.10050000000047,
+            "order": "BA"
+          },
+          {
+            "left": 388.1475999999966,
+            "right": 353.89390000001004,
+            "order": "AB"
+          },
+          {
+            "left": 392.66270000000077,
+            "right": 403.60349999999744,
+            "order": "BA"
+          },
+          {
+            "left": 404.23679999999877,
+            "right": 383.70969999999215,
+            "order": "AB"
+          },
+          {
+            "left": 381.26080000000366,
+            "right": 394.8220000000001,
+            "order": "BA"
+          },
+          {
+            "left": 397.1235000000015,
+            "right": 637.6618999999919,
+            "order": "AB"
+          },
+          {
+            "left": 677.9499000000069,
+            "right": 686.3765999999887,
+            "order": "BA"
+          },
+          {
+            "left": 691.2750999999989,
+            "right": 670.7204000000056,
+            "order": "AB"
+          },
+          {
+            "left": 588.4375,
+            "right": 606.303899999999,
+            "order": "BA"
+          },
+          {
+            "left": 681.1012999999948,
+            "right": 628.7943999999989,
+            "order": "AB"
+          },
+          {
+            "left": 671.7544999999955,
+            "right": 601.7982999999949,
+            "order": "BA"
+          },
+          {
+            "left": 597.8965000000026,
+            "right": 604.4888999999966,
+            "order": "AB"
+          },
+          {
+            "left": 736.3234000000084,
+            "right": 633.8298000000068,
+            "order": "BA"
+          },
+          {
+            "left": 784.513300000006,
+            "right": 547.5197000000044,
+            "order": "AB"
+          },
+          {
+            "left": 635.267200000002,
+            "right": 600.1612000000023,
+            "order": "BA"
+          },
+          {
+            "left": 633.6051999999909,
+            "right": 703.4971000000078,
+            "order": "AB"
+          },
+          {
+            "left": 647.2495999999956,
+            "right": 699.5948999999964,
+            "order": "BA"
+          }
+        ],
+        "durationMs": 99584.6758
+      }
+    }
+  ]
+}

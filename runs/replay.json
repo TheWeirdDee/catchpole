@@ -1,0 +1,9 @@
+[
+  {
+    "repo": "prettier/prettier",
+    "issue": "https://github.com/prettier/prettier/issues/12261",
+    "human": "14a952aafbe26c43d0d3855f492debf99c1abe20",
+    "verdict": "not scored",
+    "reason": "The supplied parent and culprit were compared directly. No blind replay result."
+  }
+]

@@ -129,6 +129,7 @@ export function load(root: string) {
   }
   read(`${id}/report.md`);
   read(`${id}/repair.patch`);
+  read(`${id}/follow-up.json`);
   return { files, night, plug, replay, samples };
 }
 export type Evidence = ReturnType<typeof load>;

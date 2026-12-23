@@ -1,0 +1,108 @@
+{
+  "info": {
+    "Target": "Fixture data, planted slowdown",
+    "Method": "CPU sorting. Tirion and Sonar are stand-ins.",
+    "Machine": "Windows 11",
+    "Repair": "Not applicable",
+    "Proof": "Recovery test only"
+  },
+  "stats": {
+    "started": "2026-12-23T08:47:39.153Z",
+    "updated": "2026-12-23T08:48:02.250Z",
+    "hours": 0.006415833333333333,
+    "done": true,
+    "completed": 6,
+    "reused": 4,
+    "inflight": 1,
+    "lastHash": "f94d7ce688f9f406987d458e0bc6ff84808cf55db2e1136165e1cbfd344cb778",
+    "armed": 1,
+    "repeated": 0,
+    "errors": 0,
+    "chainVerified": true,
+    "productiveMs": 5608
+  },
+  "rows": [
+    {
+      "file": "fixture-0",
+      "effect": 3.7221329278796302,
+      "noise": 0.11772176779774368,
+      "threshold": 0.23544353559548736,
+      "low": 3.1110040236190373,
+      "high": 4.2602422174117835,
+      "verdict": "not-judged",
+      "sample": 0
+    },
+    {
+      "file": "fixture-1",
+      "effect": 4.00381959587514,
+      "noise": 0.0881832998265015,
+      "threshold": 0.176366599653003,
+      "low": 3.7463515382441583,
+      "high": 4.903116083066348,
+      "verdict": "regression",
+      "sample": 1
+    },
+    {
+      "file": "fixture-2",
+      "effect": 3.854471907193207,
+      "noise": 0.10463232964376315,
+      "threshold": 0.2092646592875263,
+      "low": 3.154542895217771,
+      "high": 6.904502210354816,
+      "verdict": "not-judged",
+      "sample": 2
+    },
+    {
+      "file": "fixture-3",
+      "effect": 3.9694046211584255,
+      "noise": 0.15985794459556044,
+      "threshold": 0.31971588919112087,
+      "low": 3.582564674544738,
+      "high": 4.491394242752991,
+      "verdict": "not-judged",
+      "sample": 3
+    },
+    {
+      "file": "fixture-4",
+      "effect": 3.719433037529256,
+      "noise": 0.13613458201492637,
+      "threshold": 0.27226916402985274,
+      "low": 3.313462589626859,
+      "high": 5.335915216557602,
+      "verdict": "not-judged",
+      "sample": 4
+    },
+    {
+      "file": "fixture-5",
+      "effect": 4.508118539660486,
+      "noise": 0.08864260557561426,
+      "threshold": 0.17728521115122853,
+      "low": 3.75098815371771,
+      "high": 5.017936451966523,
+      "verdict": "regression",
+      "sample": 5
+    }
+  ],
+  "evidence": {
+    "id": "plug-1798015643556",
+    "derivedAt": "2026-12-23T15:43:35.638Z",
+    "observed": "2026-12-23T15:43:35.193Z",
+    "originalTail": "f94d7ce688f9f406987d458e0bc6ff84808cf55db2e1136165e1cbfd344cb778",
+    "redactions": [],
+    "entries": 44,
+    "originalRevision": "fixture",
+    "scope": "Verified prefix, derived hash chain. Not an independent timestamp signature.",
+    "windowMs": 23097,
+    "activityMs": {
+      "Bench": 5813,
+      "Alert": 623
+    },
+    "restarts": [
+      [
+        "2026-12-23T08:47:44.128Z",
+        "Armed SIGKILL 1/1"
+      ]
+    ],
+    "untracked": "Orphan duration, provider wait, idle, operator and CPU times not separately instrumented."
+  }
+}

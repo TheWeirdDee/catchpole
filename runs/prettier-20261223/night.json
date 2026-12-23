@@ -1,0 +1,1555 @@
+{
+  "info": {
+    "Target": "prettier/prettier #12261 · historical replay, c2599d4 → 14a952a",
+    "Method": "Cold CLI, 10 A/A and 10 A/B pairs per input. Supplied revision pair; not a blind discovery.",
+    "Machine": "Intel Core i7-10510U, 7.85 GiB RAM, Windows 11, Node 24.13.1",
+    "Repair": "One local Tirion proposal, parked during the run. No PR or merge.",
+    "Proof": "Rebuild passed (580.670 s). Integration exited 1 (14.298 s). Performance not reached during the run.",
+    "Follow-up": "Outside the run: the proof setup was at fault. Correctly built, the patch matches the parent on integration tests and measured -1.4% [-4.2%, +1.9%] over 40 pairs. See follow-up.json.",
+    "Catchpole gate": "not checked: no analysis for f7b4ed049288970c5a2d1babe1f18b21ef3043bc",
+    "Reconciliation": "2026-12-23T14:55:16.725Z • main f7b4ed0 passed, 84.9% new coverage, 0 open issues.",
+    "Patch gate": "Not checked. No verified target analysis.",
+    "Limitations": "One historical case. No blind bisection, verified releases or backports in this run. Power reported discharging at 14:46 UTC. Six hours before the cutoff impossible."
+  },
+  "stats": {
+    "started": "2026-12-23T14:10:09.311Z",
+    "updated": "2026-12-23T15:43:35.210Z",
+    "hours": 1.5571941666666667,
+    "done": false,
+    "completed": 148,
+    "reused": 97,
+    "inflight": 3,
+    "lastHash": "17923d1d4a6ab22cd6ec7bc8f4dfd663e3338578321680e0bef3c8679bf6a480",
+    "armed": 3,
+    "repeated": 0,
+    "errors": 2,
+    "chainVerified": true,
+    "productiveMs": 4744223
+  },
+  "rows": [
+    {
+      "file": "tests/format/markdown/heading/hash-sign.md",
+      "effect": 1.6330830320011198,
+      "noise": 0.3373311626540213,
+      "threshold": 0.6746623253080426,
+      "low": 1.3434055449613307,
+      "high": 2.5028680847820044,
+      "verdict": "not-judged",
+      "sample": 0
+    },
+    {
+      "file": "tests/format/markdown/spec/example-252.md",
+      "effect": 1.3713137218797493,
+      "noise": 0.182355798431243,
+      "threshold": 0.364711596862486,
+      "low": 1.108735921197785,
+      "high": 2.5795184004799117,
+      "verdict": "not-judged",
+      "sample": 1
+    },
+    {
+      "file": "tests/format/markdown/spec/example-305.md",
+      "effect": 1.8486648432009538,
+      "noise": 0.15991594500760486,
+      "threshold": 0.31983189001520973,
+      "low": 1.1822951398145678,
+      "high": 2.326024657165438,
+      "verdict": "not-judged",
+      "sample": 2
+    },
+    {
+      "file": "tests/format/js/objects/assignment-expression/object-property.js",
+      "effect": 1.3557709506294906,
+      "noise": 0.1664666397176531,
+      "threshold": 0.3329332794353062,
+      "low": 0.7348516578267699,
+      "high": 2.6497241926497823,
+      "verdict": "not-judged",
+      "sample": 3
+    },
+    {
+      "file": "tests/format/flow-repo/declaration_files_incremental_haste_name_reducers/A.js",
+      "effect": 1.4621117124280132,
+      "noise": 0.11473248658057678,
+      "threshold": 0.22946497316115355,
+      "low": 1.0069783299188089,
+      "high": 2.709715320329672,
+      "verdict": "not-judged",
+      "sample": 4
+    },
+    {
+      "file": "tests/format/flow-repo/new_spread/type_optional.js",
+      "effect": 1.667214313311291,
+      "noise": 0.02679052395628438,
+      "threshold": 0.05358104791256876,
+      "low": 1.0121306525907423,
+      "high": 2.3639992581172895,
+      "verdict": "regression",
+      "sample": 5
+    },
+    {
+      "file": "tests/format/markdown/spec/example-585.md",
+      "effect": 1.6471992285106891,
+      "noise": 0.04001703105893305,
+      "threshold": 0.0800340621178661,
+      "low": 1.381582392620853,
+      "high": 1.7274637436046245,
+      "verdict": "regression",
+      "sample": 6
+    },
+    {
+      "file": "tests/format/flow-repo/commonjs/Rel.js",
+      "effect": 1.666850516283795,
+      "noise": 0.06709507555898814,
+      "threshold": 0.13419015111797628,
+      "low": 1.5034468374291254,
+      "high": 1.9793950921492756,
+      "verdict": "regression",
+      "sample": 7
+    },
+    {
+      "file": "tests/format/markdown/spec/example-574.md",
+      "effect": 1.5822456123987592,
+      "noise": 0.036302161415684306,
+      "threshold": 0.07260432283136861,
+      "low": 1.2812076377019657,
+      "high": 1.8935264881356642,
+      "verdict": "regression",
+      "sample": 8
+    },
+    {
+      "file": "tests/format/markdown/spec/example-558.md",
+      "effect": 1.6007365768607844,
+      "noise": 0.04057379034276748,
+      "threshold": 0.08114758068553496,
+      "low": 1.225791125924521,
+      "high": 1.7886567707947754,
+      "verdict": "regression",
+      "sample": 9
+    },
+    {
+      "file": "tests/format/markdown/footnote/simple.md",
+      "effect": 1.622856247921366,
+      "noise": 0.05346381241327882,
+      "threshold": 0.10692762482655764,
+      "low": 1.3334767745625287,
+      "high": 2.2090796767601493,
+      "verdict": "regression",
+      "sample": 10
+    },
+    {
+      "file": "tests/format/flow-repo/multiflow/jsx.js",
+      "effect": 1.6476599987218732,
+      "noise": 0.04224147524483244,
+      "threshold": 0.08448295048966488,
+      "low": 1.2814467718511566,
+      "high": 1.7663358046248012,
+      "verdict": "regression",
+      "sample": 11
+    },
+    {
+      "file": "tests/format/js/multiparser-markdown/0-indent.js",
+      "effect": 1.6604920256978652,
+      "noise": 0.05057627046992338,
+      "threshold": 0.10115254093984676,
+      "low": 1.3411459805524601,
+      "high": 2.0079399300580114,
+      "verdict": "regression",
+      "sample": 12
+    },
+    {
+      "file": "tests/format/js/multiparser-graphql/expressions.js",
+      "effect": 1.6799372036828522,
+      "noise": 0.03667316782834389,
+      "threshold": 0.07334633565668779,
+      "low": 1.4647178646229118,
+      "high": 1.80319254388202,
+      "verdict": "regression",
+      "sample": 13
+    },
+    {
+      "file": "tests/format/js/method-chain/break-last-member.js",
+      "effect": 1.7085121357898665,
+      "noise": 0.029844371301135018,
+      "threshold": 0.059688742602270035,
+      "low": 1.6442915332649548,
+      "high": 2.0396922516536984,
+      "verdict": "regression",
+      "sample": 14
+    },
+    {
+      "file": "tests/format/json/json/pass1.json",
+      "effect": 1.6546868708584852,
+      "noise": 0.052016339901506864,
+      "threshold": 0.10403267980301373,
+      "low": 1.1137760677705075,
+      "high": 1.9975948809386432,
+      "verdict": "regression",
+      "sample": 15
+    },
+    {
+      "file": "tests/format/graphql/newline/schema.graphql",
+      "effect": 1.6478400504637105,
+      "noise": 0.06808639158786874,
+      "threshold": 0.13617278317573747,
+      "low": 1.514636996790549,
+      "high": 2.268589666610016,
+      "verdict": "regression",
+      "sample": 16
+    },
+    {
+      "file": "src/language-js/print/call-arguments.js",
+      "effect": 0.9525802316953039,
+      "noise": 0.02207988280473605,
+      "threshold": 0.0441597656094721,
+      "low": 0.431918559760652,
+      "high": 1.1332787749669397,
+      "verdict": "regression",
+      "sample": 17
+    },
+    {
+      "file": "tests/format/flow-repo/predicates-inferred/simple-predicate-func.js",
+      "effect": 1.4581818200928458,
+      "noise": 0.10248972402240364,
+      "threshold": 0.20497944804480728,
+      "low": 0.9958757893461478,
+      "high": 1.929760564736151,
+      "verdict": "not-judged",
+      "sample": 18
+    },
+    {
+      "file": "tests/format/flow-repo/union/test.js",
+      "effect": 1.6858140118393141,
+      "noise": 0.06788962774904436,
+      "threshold": 0.13577925549808872,
+      "low": 0.7363243585607564,
+      "high": 2.0711852129995276,
+      "verdict": "regression",
+      "sample": 19
+    },
+    {
+      "file": "tests/format/js/assignment/issue-7091.js",
+      "effect": 1.5965041720583333,
+      "noise": 0.11484485975718693,
+      "threshold": 0.22968971951437386,
+      "low": 1.0335114976270106,
+      "high": 2.1849677582707745,
+      "verdict": "not-judged",
+      "sample": 20
+    },
+    {
+      "file": "tests/format/css/empty/empty.css",
+      "effect": 1.6450842146291351,
+      "noise": 0.11757687009726567,
+      "threshold": 0.23515374019453134,
+      "low": 1.5827921393725148,
+      "high": 2.5000013793282436,
+      "verdict": "not-judged",
+      "sample": 21
+    },
+    {
+      "file": "tests/integration/cli/patterns/other-supported-file.css",
+      "effect": 1.6090857247434776,
+      "noise": 0.04207525558724566,
+      "threshold": 0.08415051117449132,
+      "low": 1.3367204659799308,
+      "high": 1.8964281321617664,
+      "verdict": "regression",
+      "sample": 22
+    },
+    {
+      "file": "tests/format/markdown/spec/example-240.md",
+      "effect": 1.6896430158590374,
+      "noise": 0.01578939549467053,
+      "threshold": 0.03157879098934106,
+      "low": 1.222215982751937,
+      "high": 2.104932616315188,
+      "verdict": "regression",
+      "sample": 23
+    },
+    {
+      "file": "tests/format/js/partial-application/test.js",
+      "effect": 1.677802923041292,
+      "noise": 0.0589517458237672,
+      "threshold": 0.1179034916475344,
+      "low": 1.5308225526838872,
+      "high": 2.0121349007306604,
+      "verdict": "regression",
+      "sample": 24
+    },
+    {
+      "file": "tests/format/graphql/prettier-ignore/prettier-ignore-comment.graphql",
+      "effect": 1.6193169274043007,
+      "noise": 0.07228454527079811,
+      "threshold": 0.14456909054159622,
+      "low": 1.1467202149868956,
+      "high": 2.6922546718176763,
+      "verdict": "regression",
+      "sample": 25
+    },
+    {
+      "file": "tests/format/markdown/splitCjkText/korean.md",
+      "effect": 1.6751784601767556,
+      "noise": 0.057029817250104094,
+      "threshold": 0.11405963450020819,
+      "low": 0.8739068668623401,
+      "high": 2.8409910881546825,
+      "verdict": "regression",
+      "sample": 26
+    },
+    {
+      "file": "tests/format/flow-repo/union_new/test8.js",
+      "effect": 1.5704542120838838,
+      "noise": 0.0405939361298177,
+      "threshold": 0.0811878722596354,
+      "low": 1.0734666225590763,
+      "high": 2.153591225996588,
+      "verdict": "regression",
+      "sample": 27
+    },
+    {
+      "file": "tests/format/markdown/spec/example-76.md",
+      "effect": 1.6951389878146252,
+      "noise": 0.08081336906692864,
+      "threshold": 0.16162673813385728,
+      "low": 1.1605874891254935,
+      "high": 1.830587500904102,
+      "verdict": "regression",
+      "sample": 28
+    },
+    {
+      "file": "tests/format/flow-repo/annot/issue-530.js",
+      "effect": 1.577686541917574,
+      "noise": 0.04887548221154046,
+      "threshold": 0.09775096442308091,
+      "low": 1.351460075205808,
+      "high": 1.9007456484688137,
+      "verdict": "regression",
+      "sample": 29
+    },
+    {
+      "file": "tests/format/js/last-argument-expansion/issue-7518.js",
+      "effect": 1.7425048675387065,
+      "noise": 0.08568912406768302,
+      "threshold": 0.17137824813536603,
+      "low": 1.4498412486743844,
+      "high": 2.147018908765091,
+      "verdict": "regression",
+      "sample": 30
+    },
+    {
+      "file": "tests/format/markdown/spec/example-395.md",
+      "effect": 1.3811086151113297,
+      "noise": 0.06950691377863744,
+      "threshold": 0.13901382755727487,
+      "low": 1.0288929121875818,
+      "high": 2.254564844682184,
+      "verdict": "regression",
+      "sample": 31
+    },
+    {
+      "file": "tests/format/flow-repo/es6modules/ES6_Default_AnonClass2.js",
+      "effect": 1.5288990332746264,
+      "noise": 0.06165632385779338,
+      "threshold": 0.12331264771558675,
+      "low": 0.7239640550585353,
+      "high": 2.029447354759804,
+      "verdict": "regression",
+      "sample": 32
+    },
+    {
+      "file": "tests/format/flow-repo/declare_export/ES6_ExportAllFromMulti.js",
+      "effect": 1.583448822626026,
+      "noise": 0.10435307726456122,
+      "threshold": 0.20870615452912245,
+      "low": 1.135463006075971,
+      "high": 2.845519719638668,
+      "verdict": "not-judged",
+      "sample": 33
+    },
+    {
+      "file": "tests/format/flow-repo/type_only_vars/A.js",
+      "effect": 1.4977492073962535,
+      "noise": 0.11141957740214421,
+      "threshold": 0.22283915480428843,
+      "low": 1.176900451324705,
+      "high": 1.8531879096209132,
+      "verdict": "not-judged",
+      "sample": 34
+    },
+    {
+      "file": "tests/format/flow-repo/more_react/API.react.js",
+      "effect": 1.7771693258339067,
+      "noise": 0.03306018617661283,
+      "threshold": 0.06612037235322565,
+      "low": 0.7808206519433739,
+      "high": 2.529490349285876,
+      "verdict": "regression",
+      "sample": 35
+    },
+    {
+      "file": "tests/format/js/binary-expressions/comment.js",
+      "effect": 1.7030951871058964,
+      "noise": 0.07648590519967495,
+      "threshold": 0.1529718103993499,
+      "low": 0.9603115986560905,
+      "high": 1.9558669353566374,
+      "verdict": "regression",
+      "sample": 36
+    },
+    {
+      "file": "tests/format/typescript/comments/types.ts",
+      "effect": 1.6595295934902332,
+      "noise": 0.012815708237521197,
+      "threshold": 0.03,
+      "low": 1.2774228010382087,
+      "high": 1.8479917163628308,
+      "verdict": "regression",
+      "sample": 37
+    },
+    {
+      "file": "tests/format/markdown/spec/example-165.md",
+      "effect": 1.6215611532013967,
+      "noise": 0.09662109022074901,
+      "threshold": 0.19324218044149802,
+      "low": 0.9386938401667463,
+      "high": 2.0931659070570428,
+      "verdict": "regression",
+      "sample": 38
+    },
+    {
+      "file": "tests/format/markdown/spec/example-539.md",
+      "effect": 1.6203265715330395,
+      "noise": 0.04303569314895303,
+      "threshold": 0.08607138629790606,
+      "low": 0.2106290343529298,
+      "high": 1.9441611257665923,
+      "verdict": "regression",
+      "sample": 39
+    },
+    {
+      "file": "tests/format/js/arrays/numbers-with-trailing-comments.js",
+      "effect": 1.6573119988632214,
+      "noise": 0.08729962119907013,
+      "threshold": 0.17459924239814026,
+      "low": 1.2909690301989993,
+      "high": 2.326649679407761,
+      "verdict": "regression",
+      "sample": 40
+    },
+    {
+      "file": "tests/format/js/import/long-line.js",
+      "effect": 1.6776046909094582,
+      "noise": 0.055019364183474515,
+      "threshold": 0.11003872836694903,
+      "low": 0.4145326294897065,
+      "high": 2.039160230058111,
+      "verdict": "regression",
+      "sample": 41
+    },
+    {
+      "file": "tests/format/markdown/wiki-link/end-of-line.md",
+      "effect": 1.6495652866423813,
+      "noise": 0.11742862193932055,
+      "threshold": 0.2348572438786411,
+      "low": 1.2777955603962603,
+      "high": 2.5220070918378212,
+      "verdict": "not-judged",
+      "sample": 42
+    },
+    {
+      "file": "tests/format/flow-repo/dump-types/test.js",
+      "effect": 1.6686760392500755,
+      "noise": 0.09651963925173707,
+      "threshold": 0.19303927850347413,
+      "low": 1.0049168669604802,
+      "high": 2.6993953076120043,
+      "verdict": "regression",
+      "sample": 43
+    },
+    {
+      "file": "tests/format/markdown/spec/example-433.md",
+      "effect": 1.6532322635513208,
+      "noise": 0.22834023705739157,
+      "threshold": 0.45668047411478313,
+      "low": 1.325516843334357,
+      "high": 2.2952119086982794,
+      "verdict": "not-judged",
+      "sample": 44
+    },
+    {
+      "file": "tests/format/flow-repo/cycle/A.js",
+      "effect": 2.030002203708097,
+      "noise": 0.184499498021817,
+      "threshold": 0.368998996043634,
+      "low": 1.1640207949100994,
+      "high": 3.459129955364886,
+      "verdict": "not-judged",
+      "sample": 45
+    },
+    {
+      "file": "tests/format/js/decorators/mixed.js",
+      "effect": 1.7113678450450944,
+      "noise": 0.1667356166498975,
+      "threshold": 0.333471233299795,
+      "low": 1.3042397460621378,
+      "high": 2.001399854476615,
+      "verdict": "not-judged",
+      "sample": 46
+    },
+    {
+      "file": "tests/format/markdown/spec/example-360.md",
+      "effect": 1.7463715075803896,
+      "noise": 0.20369548041298122,
+      "threshold": 0.40739096082596243,
+      "low": 1.2030463478514157,
+      "high": 1.98162024729541,
+      "verdict": "not-judged",
+      "sample": 47
+    },
+    {
+      "file": "src/language-css/options.js",
+      "effect": 0.945360245984632,
+      "noise": 0.2590191668026188,
+      "threshold": 0.5180383336052377,
+      "low": 0.05047985831008028,
+      "high": 3.6862454241329807,
+      "verdict": "not-judged",
+      "sample": 48
+    },
+    {
+      "file": "tests/format/flow-repo/core_tests/regexp.js",
+      "effect": 1.216784829545337,
+      "noise": 0.10905798230289229,
+      "threshold": 0.21811596460578458,
+      "low": 0.4811812713343462,
+      "high": 1.9569123210139807,
+      "verdict": "not-judged",
+      "sample": 49
+    },
+    {
+      "file": "tests/integration/__tests__/patterns-glob.js",
+      "effect": 1.329810776685178,
+      "noise": 0.1418006426591956,
+      "threshold": 0.2836012853183912,
+      "low": 0.9964661679750717,
+      "high": 1.527279204674409,
+      "verdict": "not-judged",
+      "sample": 50
+    },
+    {
+      "file": "tests/format/flow-repo/predicates-abstract/sanity-filter.js",
+      "effect": 1.5013489154961897,
+      "noise": 0.12580256790378377,
+      "threshold": 0.25160513580756755,
+      "low": 0.8594654758079205,
+      "high": 2.1640994809705663,
+      "verdict": "not-judged",
+      "sample": 51
+    },
+    {
+      "file": "tests/format/js/babel-plugins/export-default-from.js",
+      "effect": 1.9336107081431657,
+      "noise": 0.09704491774801823,
+      "threshold": 0.19408983549603645,
+      "low": 0.9081475139698962,
+      "high": 2.290240610802063,
+      "verdict": "regression",
+      "sample": 52
+    },
+    {
+      "file": "tests/format/js/preserve-line/argument-list.js",
+      "effect": 1.5126518798168758,
+      "noise": 0.056200358046500316,
+      "threshold": 0.11240071609300063,
+      "low": 1.1376783412823586,
+      "high": 2.017542760539896,
+      "verdict": "regression",
+      "sample": 53
+    },
+    {
+      "file": "src/language-js/print/jsx.js",
+      "effect": 0.913008243536313,
+      "noise": 0.13779128936971782,
+      "threshold": 0.27558257873943565,
+      "low": 0.24808632876677894,
+      "high": 1.1262631217077894,
+      "verdict": "not-judged",
+      "sample": 54
+    },
+    {
+      "file": "tests/format/flow-repo/get-def/library.js",
+      "effect": 1.8732261446430973,
+      "noise": 0.1018850306452952,
+      "threshold": 0.2037700612905904,
+      "low": 1.427271229446244,
+      "high": 2.171120768102872,
+      "verdict": "not-judged",
+      "sample": 55
+    },
+    {
+      "file": "tests/format/flow-repo/seal/imp.js",
+      "effect": 1.7402484970087853,
+      "noise": 0.05331905235531241,
+      "threshold": 0.10663810471062482,
+      "low": 1.318903068723198,
+      "high": 1.9095080795864579,
+      "verdict": "regression",
+      "sample": 56
+    },
+    {
+      "file": "tests/format/markdown/spec/example-519.md",
+      "effect": 1.7452787147848654,
+      "noise": 0.08603569568124997,
+      "threshold": 0.17207139136249994,
+      "low": 1.1196649998081947,
+      "high": 2.0966347052483405,
+      "verdict": "regression",
+      "sample": 57
+    },
+    {
+      "file": "tests/format/markdown/spec/example-425.md",
+      "effect": 1.5638454045558945,
+      "noise": 0.03656798243432945,
+      "threshold": 0.0731359648686589,
+      "low": 0.7235755724867261,
+      "high": 2.141941200288489,
+      "verdict": "regression",
+      "sample": 58
+    },
+    {
+      "file": "tests/format/flow-repo/name_prop/class.js",
+      "effect": 1.6762678158737412,
+      "noise": 0.11294504955715026,
+      "threshold": 0.22589009911430052,
+      "low": 1.3941143958385886,
+      "high": 1.9627718407795183,
+      "verdict": "not-judged",
+      "sample": 59
+    },
+    {
+      "file": "tests/integration/cli/with-shebang/issue1890.js",
+      "effect": 1.642083102328341,
+      "noise": 0.07597191158026675,
+      "threshold": 0.1519438231605335,
+      "low": 1.4958737086700191,
+      "high": 2.51030420139098,
+      "verdict": "regression",
+      "sample": 60
+    },
+    {
+      "file": "tests/format/misc/embedded_language_formatting/in-html/front-matter-yaml.html",
+      "effect": 1.6218419468451293,
+      "noise": 0.019694100313729524,
+      "threshold": 0.03938820062745905,
+      "low": 1.3387911185346522,
+      "high": 1.7545978369991668,
+      "verdict": "regression",
+      "sample": 61
+    },
+    {
+      "file": "tests/format/markdown/spec/example-508.md",
+      "effect": 1.7919661536808884,
+      "noise": 0.06370675606675273,
+      "threshold": 0.12741351213350546,
+      "low": 1.4670933629334892,
+      "high": 2.054750867352449,
+      "verdict": "regression",
+      "sample": 62
+    },
+    {
+      "file": "tests/format/jsx/newlines/windows.js",
+      "effect": 1.6255769751702742,
+      "noise": 0.03160098178826884,
+      "threshold": 0.06320196357653768,
+      "low": 1.4786347499432477,
+      "high": 1.8632433730376317,
+      "verdict": "regression",
+      "sample": 63
+    },
+    {
+      "file": "tests/format/markdown/spec/example-431.md",
+      "effect": 1.716672228908637,
+      "noise": 0.09245298220107029,
+      "threshold": 0.18490596440214058,
+      "low": 0.976294229201749,
+      "high": 1.9917015986140312,
+      "verdict": "regression",
+      "sample": 64
+    },
+    {
+      "file": "tests/format/flow-repo/refi/bound.js",
+      "effect": 1.740613401664613,
+      "noise": 0.04978731984554777,
+      "threshold": 0.09957463969109553,
+      "low": 1.6611469004199781,
+      "high": 2.1685370011606278,
+      "verdict": "regression",
+      "sample": 65
+    },
+    {
+      "file": "tests/format/markdown/spec/example-167.md",
+      "effect": 1.831427217465114,
+      "noise": 0.07191182776802828,
+      "threshold": 0.14382365553605655,
+      "low": 1.6878214368069462,
+      "high": 2.1780221773750545,
+      "verdict": "regression",
+      "sample": 66
+    },
+    {
+      "file": "tests/format/markdown/spec/example-488.md",
+      "effect": 1.7232951395624305,
+      "noise": 0.10407191279372431,
+      "threshold": 0.20814382558744862,
+      "low": 1.6585168915689206,
+      "high": 4.288961864162631,
+      "verdict": "not-judged",
+      "sample": 67
+    },
+    {
+      "file": "tests/format/markdown/spec/example-163.md",
+      "effect": 1.873818214445301,
+      "noise": 0.13573845426177847,
+      "threshold": 0.27147690852355694,
+      "low": 0.9606214868221129,
+      "high": 2.8277351749954613,
+      "verdict": "not-judged",
+      "sample": 68
+    },
+    {
+      "file": "tests/format/js/binary-expressions/return.js",
+      "effect": 1.362736531357256,
+      "noise": 0.04182472159434918,
+      "threshold": 0.08364944318869837,
+      "low": 1.1859786701805237,
+      "high": 2.3029344629629396,
+      "verdict": "regression",
+      "sample": 69
+    },
+    {
+      "file": "tests/format/flow-repo/more_react/JSX.js",
+      "effect": 1.4844790528702323,
+      "noise": 0.05646435587309243,
+      "threshold": 0.11292871174618486,
+      "low": 0.9273129897442229,
+      "high": 1.8678001270257236,
+      "verdict": "regression",
+      "sample": 70
+    },
+    {
+      "file": "tests/format/js/module-blocks/module-blocks.js",
+      "effect": 1.5168511462823429,
+      "noise": 0.15333899391187442,
+      "threshold": 0.30667798782374883,
+      "low": 1.093410354378427,
+      "high": 1.9924487833646722,
+      "verdict": "not-judged",
+      "sample": 71
+    },
+    {
+      "file": "tests/format/flow-repo/poly_class_export/A.js",
+      "effect": 1.5095866521260328,
+      "noise": 0.07198444497520526,
+      "threshold": 0.14396888995041052,
+      "low": 1.2861111459448007,
+      "high": 2.022221667637159,
+      "verdict": "regression",
+      "sample": 72
+    },
+    {
+      "file": "tests/format/js/bind-expressions/await.js",
+      "effect": 1.4643780065553913,
+      "noise": 0.12505067755370858,
+      "threshold": 0.25010135510741716,
+      "low": 0.6555176794948644,
+      "high": 2.4388252573521334,
+      "verdict": "not-judged",
+      "sample": 73
+    },
+    {
+      "file": "tests/format/markdown/spec/example-52.md",
+      "effect": 1.7379886849079167,
+      "noise": 0.04409712821385459,
+      "threshold": 0.08819425642770919,
+      "low": 1.210989573436919,
+      "high": 2.4880615953500467,
+      "verdict": "regression",
+      "sample": 74
+    },
+    {
+      "file": "tests/format/typescript/compiler/commentInNamespaceDeclarationWithIdentifierPathName.ts",
+      "effect": 1.4063622175806132,
+      "noise": 0.12562740864002017,
+      "threshold": 0.25125481728004034,
+      "low": 0.8087758358110861,
+      "high": 1.7894904521071355,
+      "verdict": "not-judged",
+      "sample": 75
+    },
+    {
+      "file": "tests/format/json/with-comment/block-comment.json",
+      "effect": 1.642724613799069,
+      "noise": 0.08501575366857723,
+      "threshold": 0.17003150733715447,
+      "low": 0.9383926706862585,
+      "high": 2.2930767131329746,
+      "verdict": "regression",
+      "sample": 76
+    },
+    {
+      "file": "tests/format/markdown/spec/example-372.md",
+      "effect": 1.6434768725729616,
+      "noise": 0.09827376630751951,
+      "threshold": 0.19654753261503902,
+      "low": 0.8926034562114524,
+      "high": 1.903760385941628,
+      "verdict": "regression",
+      "sample": 77
+    },
+    {
+      "file": "tests/format/markdown/spec/remark-bug/example-389.md",
+      "effect": 1.4591450533884438,
+      "noise": 0.12471744941517163,
+      "threshold": 0.24943489883034325,
+      "low": 1.0368612345256847,
+      "high": 1.8048524498772485,
+      "verdict": "not-judged",
+      "sample": 78
+    },
+    {
+      "file": "tests/format/markdown/spec/example-570.md",
+      "effect": 1.6066836291065196,
+      "noise": 0.11030161738808432,
+      "threshold": 0.22060323477616864,
+      "low": 1.1788692031676402,
+      "high": 1.9671314457875393,
+      "verdict": "not-judged",
+      "sample": 79
+    },
+    {
+      "file": "tests/format/js/range/boundary.js",
+      "effect": 1.6228663401977061,
+      "noise": 0.0562689685419664,
+      "threshold": 0.1125379370839328,
+      "low": 0.565856790849157,
+      "high": 1.7642193207511383,
+      "verdict": "regression",
+      "sample": 80
+    },
+    {
+      "file": "tests/format/js/method-chain/issue-3594.js",
+      "effect": 1.6505401235076156,
+      "noise": 0.11617594986349712,
+      "threshold": 0.23235189972699424,
+      "low": 1.0630053619042688,
+      "high": 1.9927296375070263,
+      "verdict": "not-judged",
+      "sample": 81
+    },
+    {
+      "file": "tests/format/js/classes/member.js",
+      "effect": 1.3232850152994324,
+      "noise": 0.04690171839468247,
+      "threshold": 0.09380343678936494,
+      "low": 0.9079399563350541,
+      "high": 1.7027109963038765,
+      "verdict": "regression",
+      "sample": 82
+    },
+    {
+      "file": "tests/format/flow-repo/new_react/props.js",
+      "effect": 1.421759568329733,
+      "noise": 0.07542205363258767,
+      "threshold": 0.15084410726517533,
+      "low": 1.068771140359119,
+      "high": 1.735425966176695,
+      "verdict": "regression",
+      "sample": 83
+    },
+    {
+      "file": "tests/format/markdown/spec/example-505.md",
+      "effect": 1.595654678807025,
+      "noise": 0.10448178907107342,
+      "threshold": 0.20896357814214683,
+      "low": 0.9192541689235452,
+      "high": 2.1111193319253774,
+      "verdict": "not-judged",
+      "sample": 84
+    },
+    {
+      "file": "tests/format/markdown/spec/example-363.md",
+      "effect": 1.4749871805443389,
+      "noise": 0.1208738482196703,
+      "threshold": 0.2417476964393406,
+      "low": 1.0646471463346565,
+      "high": 1.7978818274594561,
+      "verdict": "not-judged",
+      "sample": 85
+    },
+    {
+      "file": "tests/format/flow-repo/declare_export/CommonJS_Named.js",
+      "effect": 1.4925840097908867,
+      "noise": 0.09821351661961399,
+      "threshold": 0.19642703323922797,
+      "low": 0.3287852678951273,
+      "high": 2.3163029920872513,
+      "verdict": "regression",
+      "sample": 86
+    },
+    {
+      "file": "tests/format/js/arrays/numbers-negative.js",
+      "effect": 1.4747241136875586,
+      "noise": 0.11360733054227697,
+      "threshold": 0.22721466108455393,
+      "low": 1.0997655258607968,
+      "high": 1.9464289406834179,
+      "verdict": "not-judged",
+      "sample": 87
+    },
+    {
+      "file": "tests/format/flow-repo/generators/class_failure.js",
+      "effect": 1.7223611349981454,
+      "noise": 0.05507194429675576,
+      "threshold": 0.11014388859351151,
+      "low": 1.1277742813035374,
+      "high": 1.9755368137444405,
+      "verdict": "regression",
+      "sample": 88
+    },
+    {
+      "file": "tests/integration/cli/ignore-in-subdirectories/web1/should-not-ignore.js",
+      "effect": 1.6290723751728255,
+      "noise": 0.07771046376324613,
+      "threshold": 0.15542092752649225,
+      "low": 1.3403297817387831,
+      "high": 2.1953890538515877,
+      "verdict": "regression",
+      "sample": 89
+    },
+    {
+      "file": "tests/format/flow-repo/union_new/test5.js",
+      "effect": 1.6441806599899444,
+      "noise": 0.04481069998970174,
+      "threshold": 0.08962139997940348,
+      "low": 1.408440093243426,
+      "high": 3.760043806050346,
+      "verdict": "regression",
+      "sample": 90
+    },
+    {
+      "file": "tests/format/typescript/conformance/classes/classDeclarations/classAbstractKeyword/classAbstractInheritance.ts",
+      "effect": 1.8585644842341718,
+      "noise": 0.06551427412339177,
+      "threshold": 0.13102854824678353,
+      "low": 1.26143645714909,
+      "high": 2.1223895473986754,
+      "verdict": "regression",
+      "sample": 91
+    },
+    {
+      "file": "tests/format/flow-repo/incremental_basic/b.js",
+      "effect": 1.6171593680155516,
+      "noise": 0.08068455087906905,
+      "threshold": 0.1613691017581381,
+      "low": 1.2963093080640615,
+      "high": 2.422015674704589,
+      "verdict": "regression",
+      "sample": 92
+    },
+    {
+      "file": "tests/format/flow-repo/suppress/C.js",
+      "effect": 1.6920796786734655,
+      "noise": 0.0662987180170116,
+      "threshold": 0.1325974360340232,
+      "low": 1.427915978837651,
+      "high": 5.534235120412826,
+      "verdict": "regression",
+      "sample": 93
+    },
+    {
+      "file": "tests/format/html/basics/empty-doc.html",
+      "effect": 1.6307517490327403,
+      "noise": 0.2692502234825347,
+      "threshold": 0.5385004469650694,
+      "low": 1.5070543122804247,
+      "high": 1.9144816851722108,
+      "verdict": "not-judged",
+      "sample": 94
+    },
+    {
+      "file": "tests/format/markdown/multiparser-css/css-comment.md",
+      "effect": 1.5859580016414356,
+      "noise": 0.051851151111439904,
+      "threshold": 0.10370230222287981,
+      "low": 1.1598589212728214,
+      "high": 1.9848747651161034,
+      "verdict": "regression",
+      "sample": 95
+    },
+    {
+      "file": "tests/format/markdown/thematicBreak/simple.md",
+      "effect": 1.6902365600555553,
+      "noise": 0.05333459431350974,
+      "threshold": 0.10666918862701948,
+      "low": 1.1182203000330295,
+      "high": 2.3719808161575813,
+      "verdict": "regression",
+      "sample": 96
+    },
+    {
+      "file": "tests/format/flow-repo/rec/test5.js",
+      "effect": 1.8074072384603392,
+      "noise": 0.08457404337979231,
+      "threshold": 0.16914808675958462,
+      "low": 1.3959863210196113,
+      "high": 2.3245014287533854,
+      "verdict": "regression",
+      "sample": 97
+    },
+    {
+      "file": "tests/format/flow/quote-props/with_numbers.js",
+      "effect": 1.8281313021378098,
+      "noise": 0.09988941577624678,
+      "threshold": 0.19977883155249357,
+      "low": 0.6352405684103517,
+      "high": 3.5418087584524893,
+      "verdict": "regression",
+      "sample": 98
+    },
+    {
+      "file": "tests/format/markdown/spec/example-80.md",
+      "effect": 1.7847334563377513,
+      "noise": 0.03822878088996389,
+      "threshold": 0.07645756177992778,
+      "low": 1.2025507359132632,
+      "high": 1.965599884721635,
+      "verdict": "regression",
+      "sample": 99
+    },
+    {
+      "file": "tests/format/js/template-literals/styled-components-with-expressions.js",
+      "effect": 1.686588553005821,
+      "noise": 0.10017019792998831,
+      "threshold": 0.20034039585997662,
+      "low": 1.3407677395583244,
+      "high": 2.49184236929891,
+      "verdict": "not-judged",
+      "sample": 100
+    },
+    {
+      "file": "tests/format/flow/ignore/type-cast-expression.js",
+      "effect": 1.6957007138904352,
+      "noise": 0.1765469733220372,
+      "threshold": 0.3530939466440744,
+      "low": 0.6646249145268224,
+      "high": 2.1410719788859547,
+      "verdict": "not-judged",
+      "sample": 101
+    },
+    {
+      "file": "tests/format/typescript/custom/declare/declareModifier.d.ts",
+      "effect": 1.8478677317233632,
+      "noise": 0.09946239330668256,
+      "threshold": 0.19892478661336513,
+      "low": 1.410326572584815,
+      "high": 2.767706093746015,
+      "verdict": "regression",
+      "sample": 102
+    },
+    {
+      "file": "tests/format/html/whitespace/break-tags.html",
+      "effect": 1.768816197484173,
+      "noise": 0.2551743960382972,
+      "threshold": 0.5103487920765944,
+      "low": 1.1221352659770853,
+      "high": 2.987379560964313,
+      "verdict": "not-judged",
+      "sample": 103
+    },
+    {
+      "file": "tests/format/flow-repo/arith/exponent.js",
+      "effect": 1.735007259787158,
+      "noise": 0.048621334073148885,
+      "threshold": 0.09724266814629777,
+      "low": 1.55326089250378,
+      "high": 2.220430744483786,
+      "verdict": "regression",
+      "sample": 104
+    },
+    {
+      "file": "tests/format/markdown/spec/example-352.md",
+      "effect": 2.0214251538430297,
+      "noise": 0.07035272882780022,
+      "threshold": 0.14070545765560044,
+      "low": 1.3340117070459812,
+      "high": 2.4866006576457433,
+      "verdict": "regression",
+      "sample": 105
+    },
+    {
+      "file": "tests/format/flow/enums-unknown-members/enum-unknown-members-empty.js",
+      "effect": 1.9704367058376107,
+      "noise": 0.08545789242068248,
+      "threshold": 0.17091578484136496,
+      "low": 1.6068223368007986,
+      "high": 3.199522440966825,
+      "verdict": "regression",
+      "sample": 106
+    },
+    {
+      "file": "tests/format/markdown/spec/example-176.md",
+      "effect": 1.6828695608037125,
+      "noise": 0.03770329154659985,
+      "threshold": 0.0754065830931997,
+      "low": 1.1558607833060783,
+      "high": 2.01329260128914,
+      "verdict": "regression",
+      "sample": 107
+    },
+    {
+      "file": "tests/format/flow-repo/fetch/urlsearchparams.js",
+      "effect": 1.8889837016418105,
+      "noise": 0.09301987080202508,
+      "threshold": 0.18603974160405015,
+      "low": 1.5900308404260615,
+      "high": 2.716826459778126,
+      "verdict": "regression",
+      "sample": 108
+    },
+    {
+      "file": "tests/format/js/require/require.js",
+      "effect": 1.668268690171524,
+      "noise": 0.06530951253417909,
+      "threshold": 0.13061902506835818,
+      "low": 0.5838882999592789,
+      "high": 2.384910471940829,
+      "verdict": "regression",
+      "sample": 109
+    },
+    {
+      "file": "tests/format/typescript/conformance/types/tuple/wideningTuples6.ts",
+      "effect": 1.7495372189558,
+      "noise": 0.07561243020895607,
+      "threshold": 0.15122486041791214,
+      "low": 1.4538029986708456,
+      "high": 2.7705289096323233,
+      "verdict": "regression",
+      "sample": 110
+    },
+    {
+      "file": "tests/format/markdown/spec/example-466.md",
+      "effect": 1.7116756169846963,
+      "noise": 0.10528467357015733,
+      "threshold": 0.21056934714031467,
+      "low": 0.5666663784979218,
+      "high": 2.066231314036534,
+      "verdict": "not-judged",
+      "sample": 111
+    },
+    {
+      "file": "src/language-js/print/block.js",
+      "effect": 0.9904235595338672,
+      "noise": 0.08539905857629991,
+      "threshold": 0.17079811715259982,
+      "low": 0.6141219022566364,
+      "high": 1.2688992339141065,
+      "verdict": "regression",
+      "sample": 112
+    },
+    {
+      "file": "tests/format/markdown/spec/example-394.md",
+      "effect": 1.6683030613075789,
+      "noise": 0.028884569279442995,
+      "threshold": 0.05776913855888599,
+      "low": 1.461530796535206,
+      "high": 1.9259260466462442,
+      "verdict": "regression",
+      "sample": 113
+    },
+    {
+      "file": "tests/format/flow-repo/declare_export/ES6_ExportFrom_Intermediary2.js",
+      "effect": 1.8175803412564515,
+      "noise": 0.08724742399257408,
+      "threshold": 0.17449484798514817,
+      "low": 1.4277318114207627,
+      "high": 1.9531594585460332,
+      "verdict": "regression",
+      "sample": 114
+    },
+    {
+      "file": "tests/format/flow-repo/refi/heap.js",
+      "effect": 1.7393767140148468,
+      "noise": 0.04266825070901009,
+      "threshold": 0.08533650141802018,
+      "low": 1.4646514086883062,
+      "high": 2.045074528552579,
+      "verdict": "regression",
+      "sample": 115
+    },
+    {
+      "file": "tests/format/markdown/spec/example-3.md",
+      "effect": 1.8123496183289203,
+      "noise": 0.0724179493209016,
+      "threshold": 0.1448358986418032,
+      "low": 1.4923553355670518,
+      "high": 2.7149679509460554,
+      "verdict": "regression",
+      "sample": 116
+    },
+    {
+      "file": "tests/format/markdown/spec/example-358.md",
+      "effect": 1.8473134044656496,
+      "noise": 0.04405003737887751,
+      "threshold": 0.08810007475775503,
+      "low": 1.3190523078052498,
+      "high": 3.134948934878331,
+      "verdict": "regression",
+      "sample": 117
+    },
+    {
+      "file": "tests/format/flow-repo/union/yuge.js",
+      "effect": 1.8303368556804185,
+      "noise": 0.04488100555392291,
+      "threshold": 0.08976201110784582,
+      "low": 0.7284809685506028,
+      "high": 2.4266874029122816,
+      "verdict": "regression",
+      "sample": 118
+    },
+    {
+      "file": "tests/format/typescript/conditional-types/infer-type.ts",
+      "effect": 1.6965126667404844,
+      "noise": 0.10238528248296866,
+      "threshold": 0.20477056496593732,
+      "low": 1.4010727876174651,
+      "high": 1.9288456766638913,
+      "verdict": "not-judged",
+      "sample": 119
+    },
+    {
+      "file": "tests/format/markdown/spec/example-247.md",
+      "effect": 1.8559985810472859,
+      "noise": 0.06918148707519732,
+      "threshold": 0.13836297415039464,
+      "low": 1.5385012049192253,
+      "high": 2.1605757410729445,
+      "verdict": "regression",
+      "sample": 120
+    },
+    {
+      "file": "tests/format/flow-repo/union_new/test3.js",
+      "effect": 1.7940984643110136,
+      "noise": 0.04828290277159733,
+      "threshold": 0.09656580554319466,
+      "low": 1.4888525848422534,
+      "high": 2.4548724077886233,
+      "verdict": "regression",
+      "sample": 121
+    },
+    {
+      "file": "tests/format/markdown/spec/example-413.md",
+      "effect": 2.3281336097764376,
+      "noise": 0.1037829371536929,
+      "threshold": 0.2075658743073858,
+      "low": 0.014438047950676873,
+      "high": 5.7489851827278216,
+      "verdict": "not-judged",
+      "sample": 122
+    },
+    {
+      "file": "tests/format/misc/require-pragma/markdown/with-pragma-in-multiline.md",
+      "effect": 1.8211773304644114,
+      "noise": 0.21037914297769428,
+      "threshold": 0.42075828595538856,
+      "low": 0.35143924567034035,
+      "high": 9.776608121479194,
+      "verdict": "not-judged",
+      "sample": 123
+    },
+    {
+      "file": "tests/format/markdown/wiki-link/extra-brackets-trailing.md",
+      "effect": 1.7985297385799086,
+      "noise": 0.06877449157977801,
+      "threshold": 0.13754898315955602,
+      "low": 1.0001988433462958,
+      "high": 3.7577216426487787,
+      "verdict": "regression",
+      "sample": 124
+    },
+    {
+      "file": "tests/format/js/babel-plugins/bigint.js",
+      "effect": 1.8379060686943314,
+      "noise": 0.29264999366657,
+      "threshold": 0.58529998733314,
+      "low": -0.4390607252849532,
+      "high": 2.7789615839405934,
+      "verdict": "not-judged",
+      "sample": 125
+    },
+    {
+      "file": "tests/format/html/css/simple.html",
+      "effect": 1.8545653400055777,
+      "noise": 0.3501007885251699,
+      "threshold": 0.7002015770503398,
+      "low": 0.29025698426258806,
+      "high": 6.4188782582982995,
+      "verdict": "not-judged",
+      "sample": 126
+    },
+    {
+      "file": "tests/format/js/empty-statement/no-newline.js",
+      "effect": 1.4298399206442132,
+      "noise": 0.6483283125632975,
+      "threshold": 1.296656625126595,
+      "low": 0.09007954388014339,
+      "high": 2.4185251490960633,
+      "verdict": "not-judged",
+      "sample": 127
+    },
+    {
+      "file": "tests/format/markdown/spec/example-222.md",
+      "effect": 1.9278449565502798,
+      "noise": 0.13044423249483356,
+      "threshold": 0.2608884649896671,
+      "low": 1.1423479923255657,
+      "high": 2.368824263645249,
+      "verdict": "not-judged",
+      "sample": 128
+    },
+    {
+      "file": "tests/format/js/assignment/issue-5610.js",
+      "effect": 1.5324890666353492,
+      "noise": 0.07014258823134438,
+      "threshold": 0.14028517646268876,
+      "low": 0.9818476348548927,
+      "high": 2.775114804826635,
+      "verdict": "regression",
+      "sample": 129
+    },
+    {
+      "file": "tests/format/flow-repo/return_new/test2.js",
+      "effect": 1.9855393076346024,
+      "noise": 0.06543144950072613,
+      "threshold": 0.13086289900145226,
+      "low": 1.3690573185709924,
+      "high": 3.0476258005458683,
+      "verdict": "regression",
+      "sample": 130
+    },
+    {
+      "file": "tests/format/markdown/spec/example-592.md",
+      "effect": 1.6315448926193303,
+      "noise": 0.12455791880021982,
+      "threshold": 0.24911583760043965,
+      "low": 0.8178460208408429,
+      "high": 2.245251221057239,
+      "verdict": "not-judged",
+      "sample": 131
+    },
+    {
+      "file": "tests/format/markdown/spec/example-344.md",
+      "effect": 1.6917828661804966,
+      "noise": 0.06388508748705161,
+      "threshold": 0.12777017497410323,
+      "low": 1.2004085783286897,
+      "high": 2.500791903309519,
+      "verdict": "regression",
+      "sample": 132
+    },
+    {
+      "file": "tests/format/flow-repo/config_module_name_mapper_PROJECT_ROOT-1.0/src/testmodule.js",
+      "effect": 1.7668750438826875,
+      "noise": 0.05182917110618028,
+      "threshold": 0.10365834221236056,
+      "low": 1.542886181891215,
+      "high": 2.5797659561627064,
+      "verdict": "regression",
+      "sample": 133
+    },
+    {
+      "file": "tests/format/html/tags/textarea.html",
+      "effect": 1.904085175516248,
+      "noise": 0.04209758142182874,
+      "threshold": 0.08419516284365748,
+      "low": 1.3218916352953216,
+      "high": 2.4510796172392304,
+      "verdict": "regression",
+      "sample": 134
+    },
+    {
+      "file": "tests/format/markdown/spec/example-70.md",
+      "effect": 1.8034372310241156,
+      "noise": 0.05273078877699381,
+      "threshold": 0.10546157755398762,
+      "low": 1.1049594833058154,
+      "high": 2.277917914608034,
+      "verdict": "regression",
+      "sample": 135
+    },
+    {
+      "file": "tests/format/flow-repo/union_new/issue-1462-ii.js",
+      "effect": 1.8488077190548196,
+      "noise": 0.08287164532417048,
+      "threshold": 0.16574329064834095,
+      "low": 1.3385964768097174,
+      "high": 2.8307499065171693,
+      "verdict": "regression",
+      "sample": 136
+    },
+    {
+      "file": "tests/format/markdown/spec/example-326.md",
+      "effect": 1.5367824920035966,
+      "noise": 0.07066828518342509,
+      "threshold": 0.14133657036685018,
+      "low": 0.42012313177663874,
+      "high": 2.6194675416465536,
+      "verdict": "regression",
+      "sample": 137
+    },
+    {
+      "file": "tests/format/js/exports/test.js",
+      "effect": 1.3956700321171995,
+      "noise": 0.06053368067167891,
+      "threshold": 0.12106736134335783,
+      "low": 0.7990889047348375,
+      "high": 2.229207689218617,
+      "verdict": "regression",
+      "sample": 138
+    },
+    {
+      "file": "tests/format/flow-repo/suggest/suggest.js",
+      "effect": 1.9406107205402956,
+      "noise": 0.11416578185487204,
+      "threshold": 0.22833156370974408,
+      "low": 1.2827852292111044,
+      "high": 2.366800894732177,
+      "verdict": "not-judged",
+      "sample": 139
+    },
+    {
+      "file": "tests/format/flow-repo/facebookisms/Bar.js",
+      "effect": 1.743224448299947,
+      "noise": 0.07505428668726437,
+      "threshold": 0.15010857337452874,
+      "low": 0.6539035510041418,
+      "high": 2.9368072871223982,
+      "verdict": "regression",
+      "sample": 140
+    },
+    {
+      "file": "tests/format/css/atrule/import.css",
+      "effect": 1.9814559384719312,
+      "noise": 0.09970442964654692,
+      "threshold": 0.19940885929309385,
+      "low": -0.10693840007076816,
+      "high": 4.557289371598046,
+      "verdict": "refused",
+      "sample": 141
+    },
+    {
+      "file": "tests/format/jsx/jsx/object-property.js",
+      "effect": 2.0332689368100674,
+      "noise": 0.21128008784514204,
+      "threshold": 0.4225601756902841,
+      "low": 1.4518457246132535,
+      "high": 3.274721373495414,
+      "verdict": "not-judged",
+      "sample": 142
+    },
+    {
+      "file": "tests/format/js/method-chain/computed-merge.js",
+      "effect": 1.5509686741273303,
+      "noise": 0.07072944423158126,
+      "threshold": 0.1414588884631625,
+      "low": 0.6731054413894226,
+      "high": 3.3536712324133457,
+      "verdict": "regression",
+      "sample": 143
+    },
+    {
+      "file": "tests/format/markdown/table/escape.md",
+      "effect": 1.6959876441745436,
+      "noise": 0.05872665573272231,
+      "threshold": 0.11745331146544462,
+      "low": 1.523246651262589,
+      "high": 1.9999406639377173,
+      "verdict": "regression",
+      "sample": 144
+    },
+    {
+      "file": "tests/integration/__tests__/cursor-offset.js",
+      "effect": 1.3169823538964909,
+      "noise": 0.038752991366764036,
+      "threshold": 0.07750598273352807,
+      "low": 0.9005196940979374,
+      "high": 1.4345772233418654,
+      "verdict": "regression",
+      "sample": 145
+    },
+    {
+      "file": "tests/format/js/range/different-levels.js",
+      "effect": 1.6405690010097413,
+      "noise": 0.051013880529324034,
+      "threshold": 0.10202776105864807,
+      "low": 1.2415340848461538,
+      "high": 2.423009740187614,
+      "verdict": "regression",
+      "sample": 146
+    },
+    {
+      "file": "tests/format/json/json/single-quote.json",
+      "effect": 1.6884687095897233,
+      "noise": 0.04511133066420467,
+      "threshold": 0.09022266132840934,
+      "low": 1.4774750231882292,
+      "high": 2.0518377656996405,
+      "verdict": "regression",
+      "sample": 147
+    }
+  ],
+  "evidence": {
+    "id": "prettier-20261223",
+    "derivedAt": "2026-12-23T15:43:35.638Z",
+    "observed": "2026-12-23T15:43:35.193Z",
+    "originalTail": "f8d85138eaf610b562a75931e376b5be33396e53ae39a89babac40dd97ae1ce0",
+    "redactions": [
+      565,
+      587
+    ],
+    "entries": 3973,
+    "originalRevision": "f7b4ed049288970c5a2d1babe1f18b21ef3043bc",
+    "scope": "Verified prefix, derived hash chain. Not an independent timestamp signature.",
+    "windowMs": 5605899,
+    "activityMs": {
+      "Gatekeeper": 1075,
+      "Bench": 4752372,
+      "Alert": 13752,
+      "Fix": 155892,
+      "Prover": 595141
+    },
+    "restarts": [
+      [
+        "2026-12-23T14:34:56.091Z",
+        "Armed SIGKILL 1/3"
+      ],
+      [
+        "2026-12-23T14:35:07.172Z",
+        "Unexpected exit 1"
+      ],
+      [
+        "2026-12-23T14:35:16.366Z",
+        "Unexpected exit 1"
+      ],
+      [
+        "2026-12-23T14:38:11.106Z",
+        "Armed SIGKILL 2/3"
+      ],
+      [
+        "2026-12-23T14:41:47.003Z",
+        "Armed SIGKILL 3/3"
+      ]
+    ],
+    "untracked": "Orphan duration, provider wait, idle, operator and CPU times not separately instrumented."
+  }
+}

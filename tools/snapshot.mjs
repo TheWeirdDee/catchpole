@@ -57,7 +57,7 @@ function publish(id,name) {
   }
   const info=fixture?{Target:'Fixture data, planted slowdown',Method:'CPU sorting. Tirion and Sonar are stand-ins.',Machine:'Windows 11',Repair:'Not applicable',Proof:'Recovery test only'}:{
     Target:'prettier/prettier #12261 · historical replay, c2599d4 → 14a952a',Method:'Cold CLI, 10 A/A and 10 A/B pairs per input. Supplied revision pair; not a blind discovery.',Machine:'Intel Core i7-10510U, 7.85 GiB RAM, Windows 11, Node 24.13.1',
-    Repair:'One local Tirion proposal; zero validated repairs. No PR or merge.',Proof:'Rebuild passed (580.670 s). Integration exited 1 (14.298 s). Performance not reached. Cause not established.',
+    Repair:'One local Tirion proposal, parked during the run. No PR or merge.',Proof:'Rebuild passed (580.670 s). Integration exited 1 (14.298 s). Performance not reached during the run.','Follow-up':'Outside the run: the proof setup was at fault. Correctly built, the patch matches the parent on integration tests and measured -1.4% [-4.2%, +1.9%] over 40 pairs. See follow-up.json.',
     'Catchpole gate':gate.original,Reconciliation:`${gate.observed} • main f7b4ed0 passed, 84.9% new coverage, 0 open issues.`,
     'Patch gate':'Not checked. No verified target analysis.',Limitations:'One historical case. No blind bisection, verified releases or backports in this run. Power reported discharging at 14:46 UTC. Six hours before the cutoff impossible.'};
   const stats={started:r.start,updated:r.last,hours:r.elapsedMs/3600000,done:!!r.finalVerified,completed:rows.length,reused:r.reuses,inflight:r.inflight,lastHash:derived,armed:r.restarts.filter(([,msg])=>msg.startsWith('Armed')).length,repeated:r.repeats,errors:r.errors,chainVerified:true,productiveMs:r.successfulSampleMs};
@@ -67,7 +67,7 @@ function publish(id,name) {
     '',`${rows.length} inputs: ${Object.entries(r.outcomes).map(([k,v])=>`${v} ${k}`).join(', ')}.`,
     `${stats.armed} armed kills · ${r.restarts.length} restarts · ${stats.reused} measurement reuses · ${stats.inflight} interrupted retries · ${stats.repeated} finished repeats.`,
     '',...Object.entries(info).map(([k,v])=>`- **${k}**: ${v}`),'','## Evidence','',`[Derived log](run.log.jsonl) · [Data](night.json) · ${redactions.length} local path redactions; original chain verified through entry ${r.entries}.`,
-    ...fixture?[]:['[Failed proposal](repair.patch) · [Later gate check](reconciliation.json) · [Issue](https://github.com/prettier/prettier/issues/12261)'],
+    ...fixture?[]:['[Tirion proposal](repair.patch) · [Manual follow-up](follow-up.json) · [Later gate check](reconciliation.json) · [Issue](https://github.com/prettier/prettier/issues/12261)'],
     '','## Interruptions','',...r.restarts.map(([at,msg])=>`- ${at} — ${msg}`),'','## Inputs','',...rows.map(row=>`- [${row.file}](samples-${row.sample}.json) — ${row.verdict}: ${row.reason??`${pct(row.effect)} [${pct(row.low)}, ${pct(row.high)}], noise ${pct(row.noise)}, threshold ${pct(row.threshold)}`}`)];
   outputs.set('report.md',md.join('\n')+'\n');
   for (const [file,text] of outputs) {
