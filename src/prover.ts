@@ -18,7 +18,7 @@ export function prove(work:string,file:string,log:Log) {
     log('Prover',name,'info',`exit ${r.status}, ${Date.now()-start} ms`);
     return r.status===0;
   }
-  if (!check('rebuild',['--max-old-space-size=3072','scripts/build/build.mjs'],false)) return 'Parked: rebuild failed or timed out';
+  if (!check('rebuild',['--openssl-legacy-provider','--max-old-space-size=3072','scripts/build/build.mjs'],false)) return 'Parked: rebuild failed or timed out';
   if (!check('integration',['node_modules/jest/bin/jest.js','tests/integration','--runInBand','--ci'],true)) return 'Parked: integration tests failed or timed out';
   const sample=measure(file,10,log,'after-fix',work);
   const row=assess(sample,1);
