@@ -14,7 +14,7 @@ A code formatter can still give the right output while taking more than twice as
 
 From the published snapshot of a live run against a real regression, [Prettier #12261](https://github.com/prettier/prettier/issues/12261):
 
-| | |
+| Measure | Result |
 | --- | --- |
 | Inputs checked | 148 |
 | Confirmed slower | 99, with a median slowdown of 167.5% |
@@ -57,22 +57,20 @@ The process kill and the recovery are real. The workload is synthetic, and Tirio
 | **Gatekeeper** | Reads the SonarQube Cloud gate for the exact commit | [sonar.ts](src/sonar.ts) |
 | **Reporter** | Writes the morning report, failures included | [report.ts](src/report.ts) |
 
-```mermaid
-flowchart LR
-  K[Keeper] -- starts and restarts --> W
-  subgraph W[Worker]
-    B[Bench] --> A[Alert]
-    A -- first confirmed slowdown --> F[Fix: Tirion]
-    F -- patch --> P[Prover]
-    P --> G[Gatekeeper: SonarQube]
-    G --> R[Reporter]
-    A -- every verdict --> R
-  end
-  W <-- saved results --> O[(Omega journal)]
+```text
+Keeper  starts the worker, and restarts it after a crash
+  |
+  v
+Bench -> Alert -> Fix (Tirion) -> Prover -> Gatekeeper (SonarQube) -> Reporter
+  |        |          |             |              |
+  +--------+----------+-------------+--------------+
+                                    |
+                                    v
+                     Omega journal: saved, reusable results
 ```
 
 - **Tirion** helped build Catchpole and is part of it. Fix runs it headlessly in a detached worktree, saves the session ID and limits retries. If the quota runs out, the case is parked.
-- **Omega** saves each step as a durable activity. After a crash, the [keeper](src/keeper.ts) starts a new worker with the same run ID. Finished steps are replayed from the [journal](src/workflow.ts), and only interrupted ones restart.
+- **Omega** saves each of these steps, except the report itself, as a durable activity. After a crash, the [keeper](src/keeper.ts) starts a new worker with the same run ID. Finished steps are replayed from the [journal](src/workflow.ts), and only interrupted ones restart.
 - **SonarQube Cloud** checks every push, and CI waits for its gate. Among other issues, it flagged [unsafe file path access](https://github.com/TheWeirdDee/catchpole/commit/69f1202), which was then fixed.
 
 Catchpole never merges a patch or opens a pull request on its own.
