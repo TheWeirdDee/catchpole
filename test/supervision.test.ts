@@ -67,13 +67,20 @@ test('invalid IDs cannot escape the evidence directory',async()=>{
 });
 test('verifier checks the final line against the report',async()=>{
   const events:Event[]=[];
-  logger(mocks.temp,events)('Bench','sample','ran');
-  report(mocks.temp,events,[{file:'x',verdict:'skipped',reason:'test'}],{},true);
-  process.argv=['node','verify',mocks.temp];
+  const dir=join(mocks.temp,'runs','example');
+  mkdirSync(dir,{recursive:true});
+  logger(dir,events)('Bench','sample','ran');
+  report(dir,events,[{file:'x',verdict:'skipped',reason:'test'}],{},true);
+  process.argv=['node','verify',dir];
   await import('../src/verify.ts');
   vi.resetModules();
-  writeFileSync(join(mocks.temp,'run.log.jsonl'),'');
+  writeFileSync(join(dir,'run.log.jsonl'),'');
   await expect(import('../src/verify.ts')).rejects.toThrow('tail');
+});
+test('untrusted arguments cannot select an external evidence directory',async()=>{
+  mkdirSync(join(mocks.temp,'runs','example'),{recursive:true});
+  process.argv=['node','verify','../example'];
+  await expect(import('../src/verify.ts')).rejects.toThrow('existing run');
 });
 test('proof refuses failed rebuilds or integration failures',async()=>{
   const {prove}=await import('../src/prover.ts');

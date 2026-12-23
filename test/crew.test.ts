@@ -14,13 +14,16 @@ vi.mock('../src/bench.ts',async importOriginal=>({
   measure:(file:string)=>({file,durationMs:500,aa:[{left:1,right:1}],ab:[{left:1,right:2}]})
 }));
 const argv=process.argv;
-const dir=mkdtempSync(join(tmpdir(),'crew-'));
+const root=mkdtempSync(join(tmpdir(),'crew-'));
+const dir=join(root,'runs','night');
 afterEach(()=>{
   process.argv=argv;
-  rmSync(dir,{recursive:true,force:true});
+  vi.restoreAllMocks();
+  rmSync(root,{recursive:true,force:true});
 });
 test('a night groups regressions into one repair and reuses the proposal on restart',async()=>{
-  mkdirSync(join(dir,'private'));
+  vi.spyOn(process,'cwd').mockReturnValue(root);
+  mkdirSync(join(dir,'private'),{recursive:true});
   fix.mockResolvedValue({status:'proposed',detail:'fixture',patch:'mock.patch'});
   proof.mockReturnValue('not merged');
   process.argv=['node','crew','night',dir];

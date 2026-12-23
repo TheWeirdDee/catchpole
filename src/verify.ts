@@ -1,9 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { hash, history } from './ledger.ts';
+import { hash, history, runDirectory } from './ledger.ts';
 
-const dir = process.argv[2];
-if (!dir) throw new Error('Usage: npm run verify-log -- runs/<id>');
+const dir = runDirectory(process.argv[2]);
 const events = history(dir);
 const summary = JSON.parse(readFileSync(join(dir,'night.json'),'utf8'));
 if (!events.length || hash(JSON.stringify(events.at(-1)))!==summary.stats.lastHash) throw new Error('Log tail differs from report');

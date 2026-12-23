@@ -2,14 +2,15 @@ import { existsSync, readFileSync } from 'node:fs';
 import { cpus, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { base, head, parent, culprit, pool, git, measure, workload, type Reading } from './bench.ts';
-import { history, logger, hash, save } from './ledger.ts';
+import { history, logger, hash, save, runDirectory } from './ledger.ts';
 import { workflow } from './workflow.ts';
 import { assess, report, type Row } from './report.ts';
 import { repair } from './repair.ts';
 import { gate } from './sonar.ts';
 import { prove } from './prover.ts';
 
-const [, ,mode,dir] = process.argv;
+const mode = process.argv[2];
+const dir = runDirectory(process.argv[3]);
 const events = history(dir);
 const log = logger(dir,events);
 const step = workflow(dir,events,log);

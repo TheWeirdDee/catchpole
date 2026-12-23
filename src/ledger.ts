@@ -1,6 +1,16 @@
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { appendFileSync, existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+// Select an existing direct child, never open a caller-supplied path or symlink.
+export function runDirectory(requested:string) {
+  const root = resolve('runs');
+  const entry = readdirSync(root,{withFileTypes:true}).find(item =>
+    item.isDirectory() && /^[a-z0-9][a-z0-9-]{0,79}$/i.test(item.name) &&
+    join(root,item.name) === resolve(requested));
+  if (!entry) throw new Error('Expected an existing run under runs/');
+  return join(root,entry.name);
+}
 
 export const hash = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 export function save(path: string, contents: string) {
