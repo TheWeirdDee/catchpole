@@ -1,0 +1,7 @@
+/PRD-catchpole.md
+/.gate-zero/
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
