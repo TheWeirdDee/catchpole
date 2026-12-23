@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdtempSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { head, measure } from './bench.ts';
 import { type Log } from './ledger.ts';
@@ -9,7 +9,8 @@ import { assess } from './report.ts';
 export function prove(work:string,file:string,log:Log) {
   const modules = join(work,'node_modules');
   if (!existsSync(modules)) symlinkSync(join(head,'node_modules'),modules,'junction');
-  const env={SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,TEMP:process.env.TEMP,TMP:process.env.TMP};
+  const scratch=mkdtempSync(join(work,'.proof-'));
+  const env={SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,TEMP:scratch,TMP:scratch,TMPDIR:scratch};
   function check(name:string,args:string[],production:boolean) {
     const start=Date.now();
     log('Prover',name,'info','started');
