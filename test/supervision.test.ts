@@ -85,7 +85,16 @@ test('untrusted arguments cannot select an external evidence directory',async()=
 test('proof refuses failed rebuilds or integration failures',async()=>{
   const {prove}=await import('../src/prover.ts');
   mkdirSync(join(mocks.temp,'node_modules'));
-  mocks.spawnSync.mockReturnValueOnce({status:1}).mockReturnValueOnce({status:0}).mockReturnValueOnce({status:1});
+  const {culprit,gitBinary}=await import('../src/bench.ts');
+  let failBuild=true;
+  mocks.spawnSync.mockImplementation((command:string,args:string[])=>{
+    if (command===gitBinary) {
+      if (args[0]==='clone') mkdirSync(join(args.at(-1)!,'node_modules'),{recursive:true});
+      return {status:0,stdout:Buffer.from(args[0]==='rev-parse'?culprit:'fixture patch')};
+    }
+    return {status:failBuild || args.includes('tests/integration')?1:0};
+  });
   expect(prove(mocks.temp,'test.js',vi.fn())).toContain('rebuild failed');
+  failBuild=false;
   expect(prove(mocks.temp,'test.js',vi.fn())).toContain('integration tests failed');
 });

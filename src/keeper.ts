@@ -1,6 +1,6 @@
 import { fork } from 'node:child_process';
 import { randomInt } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { history, logger } from './ledger.ts';
@@ -8,7 +8,10 @@ import { history, logger } from './ledger.ts';
 const [, ,mode,id = `${mode}-${Date.now()}`] = process.argv;
 if (!['night','smoke','plug'].includes(mode) || !/^[a-z0-9][a-z0-9-]{0,79}$/i.test(id)) throw new Error('Expected mode and optional safe run ID');
 const dir = resolve('runs',id);
-mkdirSync(join(dir,'private'),{recursive:true});
+for (const folder of [resolve('runs'),dir,join(dir,'private')]) {
+  if(!existsSync(folder)) mkdirSync(folder,{mode:0o700});
+  if(realpathSync(folder)!==folder) throw new Error('Run directory cannot be a link');
+}
 const lock = join(tmpdir(),'.catchpole-measure.lock');
 function alive(pid:number) {
   try { process.kill(pid,0); return true; }
@@ -26,7 +29,9 @@ async function supervise() {
   let plugs = prior.filter(e=>e.status==='restart' && e.message.startsWith('Armed')).length;
   let failures = 0;
   while (true) {
-    const child = fork(new URL('./crew.ts',import.meta.url),[mode,dir],{stdio:['ignore','inherit','inherit','ipc']});
+    const allowed=['PATH','SystemRoot','USERPROFILE','APPDATA','LOCALAPPDATA','HOME','TEMP','TMP','TMPDIR','WINDIR','ComSpec'];
+    const env=Object.fromEntries(allowed.filter(name=>process.env[name]).map(name=>[name,process.env[name]]));
+    const child = fork(new URL('./crew.ts',import.meta.url),[mode,dir],{env,execArgv:[],stdio:['ignore','inherit','inherit','ipc']});
     writeFileSync(lock,`${process.pid},${child.pid}`);
     let remaining = mode==='night'?randomInt(5,25):mode==='plug'?5:2;
     let armed = '';
@@ -40,7 +45,7 @@ async function supervise() {
     if (code===0 && !armed) break;
     if (armed) plugs++;
     else if (++failures>2) throw new Error(`Worker failed repeatedly (${code})`);
-    logger(dir,history(dir))('Keeper',armed || 'worker','restart',armed?`Armed SIGKILL ${plugs}/${count}`:`Unexpected exit ${code}`);
+    logger(dir,history(dir))('Keeper',armed || 'worker','restart',armed?`Armed SIGKILL ${plugs}/${count} worker PID ${child.pid}`:`Unexpected exit ${code}`);
   }
   if (mode==='plug') {
     const events = history(dir).filter(e=>e.role==='Bench');

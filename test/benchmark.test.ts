@@ -51,6 +51,26 @@ test.each(['process.exit(2)','console.log(123)'])('rejects incompatible formatte
   expect(result.error).toBeTruthy();
   expect(result.ab).toHaveLength(0);
 });
+test('invalid inputs never launch formatting',()=>{
+  expect(()=>bench.measure('../outside',1,vi.fn(),'test')).toThrow('outside corpus');
+  expect(()=>bench.measure('sample.js',0,vi.fn(),'test')).toThrow('rounds');
+  for(const left of [0,-1,Infinity,NaN]) expect(()=>bench.ratio({left,right:1,order:'AB'})).toThrow('duration');
+});
+test('pending polling records the completed analysis and refuses superseded results',async()=>{
+  vi.stubEnv('SONAR_TOKEN','test');
+  const fetch=vi.fn().mockResolvedValueOnce(Response.json({analyses:[]}))
+    .mockResolvedValueOnce(Response.json({analyses:[{revision:'abc',key:'x'}]}))
+    .mockResolvedValueOnce(Response.json({projectStatus:{status:'OK'}}))
+    .mockResolvedValueOnce(Response.json({analyses:[{revision:'new',key:'y'},{revision:'abc',key:'x'}]}));
+  vi.stubGlobal('fetch',fetch);
+  const {poll}=await import('../src/sonar.ts');
+  const scope={project:'test',branch:'main',revision:'abc'};
+  const states:string[]=[];
+  await poll(scope,o=>states.push(o.state),2,0);
+  expect(states).toEqual(['pending','completed','passed']);
+  expect((await poll(scope,vi.fn())).state).toBe('superseded');
+  expect(fetch).toHaveBeenCalledTimes(4);
+});
 test('Sonar check matches the requested revision rather than the latest gate',async()=>{
   vi.stubEnv('SONAR_TOKEN','test');
   const get=vi.fn().mockResolvedValueOnce(Response.json({analyses:[{revision:'abc',key:'x'}]}))

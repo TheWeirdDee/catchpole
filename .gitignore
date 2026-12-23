@@ -9,3 +9,4 @@ coverage/
 .catchpole/
 runs/*/private/
 *.tmp
+/web/out/

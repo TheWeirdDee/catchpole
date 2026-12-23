@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -14,8 +14,17 @@ export function runDirectory(requested:string) {
 
 export const hash = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 export function save(path: string, contents: string) {
-  writeFileSync(path + '.tmp', contents, {flush:true});
-  renameSync(path + '.tmp', path);
+  const staging = `${path}.${randomUUID()}.tmp`;
+  writeFileSync(staging, contents, {flush:true,flag:'wx',mode:0o600});
+  // Windows readers can briefly deny replacement. Never delete the previous good copy.
+  for (let attempt=0;;attempt++) {
+    try { renameSync(staging,path); return; }
+    catch (error) {
+      const code=(error as NodeJS.ErrnoException).code;
+      if (attempt>=6 || !['EBUSY','EPERM','EACCES'].includes(code??'')) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,25*2**attempt);
+    }
+  }
 }
 
 export interface Event {
@@ -39,12 +48,14 @@ export function logger(dir:string, events:Event[]) {
   const last = events.at(-1);
   let prevHash = last ? hash(JSON.stringify(last)) : '0'.repeat(64);
   return (role:string, stepKey:string, status:string, message='') => {
-    const row = {at:new Date().toISOString(),role,stepKey,status,message,prevHash};
+    const safe=message.replaceAll(/(?:[A-Za-z]:[\\/]|\/)(?:Users|home)[\\/][^\s'"<>]+/gi,'<local-path>')
+      .replaceAll(/(?:github_pat_|gh[pousr]_|sk-|sq[aup]_)[\w-]+|Bearer\s+\S+/gi,'<redacted>');
+    const row = {at:new Date().toISOString(),role,stepKey,status,message:safe,prevHash};
     const line = JSON.stringify(row);
     appendFileSync(join(dir,'run.log.jsonl'),line+'\n',{flush:true});
     prevHash = hash(line);
     events.push(row);
-    if (status !== 'reused' && status !== 'round') console.log(row.at,role,status,stepKey.slice(-40),message.slice(0,100));
+    if (status !== 'reused' && status !== 'round') console.log(row.at,role,status,stepKey.slice(-40),safe.slice(0,100));
   };
 }
 export type Log = ReturnType<typeof logger>;

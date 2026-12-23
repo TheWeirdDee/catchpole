@@ -6,7 +6,7 @@ import { history } from '../src/ledger.ts';
 
 const {fix,proof}=vi.hoisted(()=>({fix:vi.fn(),proof:vi.fn()}));
 vi.mock('../src/repair.ts',()=>({repair:fix}));
-vi.mock('../src/prover.ts',()=>({prove:proof}));
+vi.mock('../src/prover.ts',()=>({proveDetailed:proof}));
 vi.mock('../src/sonar.ts',()=>({gate:async()=> 'OK for test'}));
 vi.mock('../src/bench.ts',async importOriginal=>({
   ...await importOriginal<typeof import('../src/bench.ts')>(),
@@ -25,7 +25,7 @@ test('a night groups regressions into one repair and reuses the proposal on rest
   vi.spyOn(process,'cwd').mockReturnValue(root);
   mkdirSync(join(dir,'private'),{recursive:true});
   fix.mockResolvedValue({status:'proposed',detail:'fixture',patch:'mock.patch'});
-  proof.mockReturnValue('not merged');
+  proof.mockReturnValue({summary:'not merged',classification:'historical',checks:[],recovered:false});
   process.argv=['node','crew','night',dir];
   for(let i=0;i<2;i++) {
     vi.resetModules();

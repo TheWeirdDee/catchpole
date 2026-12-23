@@ -5,11 +5,13 @@ export function median(values: number[]): number {
   return (sorted[mid] + sorted[sorted.length - mid - 1]) / 2;
 }
 
-export function judge(control: number[], ratios: number[], comparisons = 1) {
+export function judge(control: number[], ratios: number[], comparisons = 1, seed=143221, floor=.03) {
+  if (!Number.isSafeInteger(comparisons) || comparisons<1 || !Number.isInteger(seed) || !(floor>0&&floor<1)) throw new Error('Invalid protocol');
+  if (!ratios.length || ratios.some(v=>!Number.isFinite(v)||!Number.isFinite(Math.exp(v)))) throw new Error('Invalid ratios');
   const noise = Math.expm1(median(control.map(Math.abs)));
-  const threshold = Math.max(.03, 2 * noise);
+  const threshold = Math.max(floor, 2 * noise);
   const effect = Math.expm1(median(ratios));
-  let state = 143221;
+  let state = seed;
   const samples = Array.from({length: 10000}, () => median(ratios.map(() => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return ratios[Math.floor(state / 4294967296 * ratios.length)];

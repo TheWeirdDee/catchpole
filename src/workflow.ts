@@ -9,7 +9,7 @@ export function workflow(dir:string, events:Event[], log:Log) {
   return async function step<T>(role:string, key:string, action:()=>T|Promise<T>):Promise<T> {
     const journal = new FileOmegaDurableTaskJournalStore(join(dir,'private',hash(key)+'.json'));
     const receipt = await runOmegaDurableTaskEpoch({taskId:'catchpole',epochId:hash(key),journal,
-      claimLeaseMs:3600000, takeOverStepIds:started.has(key)?[role]:[],
+      claimLeaseMs:role==='Prover'?14_400_000:3_600_000, takeOverStepIds:started.has(key)?[role]:[],
       steps:[{stepId:role,stepKind:'activity',handler:async()=>{
         if (finished.has(key)) throw new Error('Refusing to repeat finished step: '+key);
         if (started.has(key)) {
